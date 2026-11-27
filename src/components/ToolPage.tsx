@@ -22,7 +22,7 @@ export function ToolPage({ title, highlight, intro, platform }: Props) {
   const stats = [
     { value: formats.length, label: "formatos listos" },
     { value: platform ? "1 clic" : PLATFORMS.length, label: platform ? "para todos" : "redes sociales" },
-    { value: "0", label: "archivos subidos" },
+    { value: "Gratis", label: "sin registro" },
   ];
 
   const appLd = {

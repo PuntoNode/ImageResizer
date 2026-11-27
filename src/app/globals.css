@@ -122,6 +122,35 @@ body {
   animation: morph-label 12s ease infinite;
 }
 
+/* Animaciones cortas de las demostraciones ("Cómo funciona"). Se reinician al cambiar de paso. */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes drop-in {
+  0% { opacity: 0; transform: translate(60px, -70px) rotate(8deg) scale(0.9); }
+  60% { opacity: 1; transform: translate(0, 6px) rotate(-2deg) scale(1); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes pan-photo {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-18%); }
+}
+@keyframes grow-x {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes pop {
+  0% { opacity: 0; transform: scale(0.6); }
+  70% { transform: scale(1.08); }
+  100% { opacity: 1; transform: scale(1); }
+}
+.anim-fade-up { animation: fade-up 0.5s ease both; }
+.anim-drop-in { animation: drop-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-pan { animation: pan-photo 4s ease-in-out infinite; }
+.anim-grow-x { transform-origin: left; animation: grow-x 1.6s ease both; }
+.anim-pop { animation: pop 0.45s ease both; }
+
 /* Tarjetas por red social: el color de cada red (--pc) aparece al pasar el cursor o enfocar. */
 .platform-card {
   transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
