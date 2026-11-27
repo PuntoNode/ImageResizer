@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 /** Piezas pequeñas de interfaz compartidas. */
 
 export function Spinner({ className = "h-5 w-5" }: { className?: string }) {
@@ -26,17 +28,57 @@ export function DownloadIcon({ className = "h-4 w-4" }: { className?: string }) 
   );
 }
 
-export function PrivacyBadge() {
+export function ArrowIcon({ className = "h-4 w-4" }: { className?: string }) {
   return (
-    <p className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1.5 text-sm font-medium text-emerald-900 ring-1 ring-emerald-200 dark:bg-emerald-950 dark:text-emerald-100 dark:ring-emerald-800">
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M5 12h14m-6-6 6 6-6 6" />
+    </svg>
+  );
+}
+
+/** Aviso de privacidad. `onDark` para usarlo sobre la portada oscura. */
+export function PrivacyBadge({ onDark = false }: { onDark?: boolean }) {
+  return (
+    <p
+      className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-sm font-semibold ring-1 ${
+        onDark
+          ? "bg-pine-shade text-mint ring-pine-shade-ring"
+          : "bg-pine-tint text-pine ring-pine-ring dark:bg-pine-shade dark:text-mint dark:ring-pine-shade-ring"
+      }`}
+    >
       <LockIcon />
       Tus imágenes no salen de tu dispositivo
     </p>
   );
 }
 
+/** Etiqueta superior de sección con el cuadro ámbar del logo. */
+export function Eyebrow({ children, onDark = false }: { children: ReactNode; onDark?: boolean }) {
+  return (
+    <p className={`flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] ${onDark ? "text-haze" : "text-steel dark:text-haze"}`}>
+      <span aria-hidden className="h-2 w-2 rounded-[2px] bg-accent" />
+      {children}
+    </p>
+  );
+}
+
+export function SectionHeading({ eyebrow, title, intro, id }: { eyebrow: string; title: ReactNode; intro?: ReactNode; id: string }) {
+  return (
+    <div className="mb-8 max-w-2xl">
+      <Eyebrow>{eyebrow}</Eyebrow>
+      <h2 id={id} className="mt-3 text-3xl font-extrabold tracking-tight text-balance sm:text-4xl">
+        {title}
+      </h2>
+      {intro && <p className="mt-3 text-lg leading-relaxed text-graphite dark:text-silver">{intro}</p>}
+    </div>
+  );
+}
+
 export const buttonPrimary =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-blue-700 px-5 font-semibold text-white hover:bg-blue-800 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-blue-600 dark:hover:bg-blue-700";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-brand px-5 font-semibold text-white shadow-[0_1px_0_rgb(255_255_255/0.15)_inset,0_8px_20px_-8px_rgb(59_63_184/0.7)] hover:bg-brand-deep focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-brand dark:focus-visible:outline-brand-light disabled:cursor-not-allowed disabled:opacity-60";
 
 export const buttonSecondary =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-neutral-300 bg-white px-4 font-medium text-neutral-900 hover:bg-neutral-100 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-60 dark:border-neutral-600 dark:bg-neutral-900 dark:text-neutral-100 dark:hover:bg-neutral-800";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-line-strong bg-white px-4 font-medium text-ink hover:bg-fog focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-brand dark:focus-visible:outline-brand-light disabled:cursor-not-allowed disabled:opacity-60 dark:border-line-dark-strong dark:bg-night dark:text-cloud dark:hover:bg-night-2";
+
+/** Panel con borde usado en la herramienta. */
+export const panel = "rounded-2xl border border-line bg-white p-4 dark:border-line-dark dark:bg-night";

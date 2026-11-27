@@ -97,6 +97,15 @@ src/
   app/                ← rutas, sitemap.ts, robots.ts, ads.txt, imagen OG
 ```
 
+### Marca (logo, colores y tipografía)
+
+- `brand/`: logos en SVG (texto convertido a trazos) y `marca.html` con la hoja de marca.
+- Colores: tokens en `src/app/globals.css` (`@theme`), por ejemplo `bg-brand`, `text-ink` o `dark:bg-night`.
+  No uses las paletas por defecto de Tailwind (`blue-*`, `neutral-*`).
+- Tipografía: Manrope (`next/font`, alojada en el propio sitio). Para la imagen OG se usan los
+  archivos de `src/assets/fonts/` (licencia OFL).
+- El logo del encabezado está en `src/components/Logo.tsx` y toma el nombre de `SITE.name`.
+
 ### Actualizar medidas
 
 Edita `src/config/formats.ts`, cambia el comentario con la fecha de verificación y vuelve a

@@ -27,8 +27,10 @@ export interface Platform {
   name: string;
   /** Segmento de URL para /redimensionar/[slug]/ */
   slug: string;
-  /** Color de marca aproximado, solo para el punto decorativo de la interfaz. */
+  /** Color de marca aproximado (ícono y detalles de la interfaz). */
   color: string;
+  /** Descripción corta de lo que se puede crear para esta red. */
+  tagline: string;
 }
 
 export interface SocialFormat {
@@ -49,13 +51,13 @@ export interface SocialFormat {
 }
 
 export const PLATFORMS: Platform[] = [
-  { id: "instagram", name: "Instagram", slug: "instagram", color: "#E1306C" },
-  { id: "youtube", name: "YouTube", slug: "youtube", color: "#FF0000" },
-  { id: "tiktok", name: "TikTok", slug: "tiktok", color: "#25F4EE" },
-  { id: "facebook", name: "Facebook", slug: "facebook", color: "#1877F2" },
-  { id: "x", name: "X (Twitter)", slug: "x-twitter", color: "#71767B" },
-  { id: "linkedin", name: "LinkedIn", slug: "linkedin", color: "#0A66C2" },
-  { id: "whatsapp", name: "WhatsApp", slug: "whatsapp", color: "#25D366" },
+  { id: "instagram", name: "Instagram", slug: "instagram", color: "#E1306C", tagline: "Feed, historias, reels y perfil" },
+  { id: "youtube", name: "YouTube", slug: "youtube", color: "#FF0000", tagline: "Miniaturas, portada y perfil" },
+  { id: "tiktok", name: "TikTok", slug: "tiktok", color: "#25F4EE", tagline: "Videos verticales y perfil" },
+  { id: "facebook", name: "Facebook", slug: "facebook", color: "#1877F2", tagline: "Publicaciones, portada e historias" },
+  { id: "x", name: "X (Twitter)", slug: "x-twitter", color: "#71767B", tagline: "Publicaciones, cabecera y perfil" },
+  { id: "linkedin", name: "LinkedIn", slug: "linkedin", color: "#0A66C2", tagline: "Publicaciones, portada y perfil" },
+  { id: "whatsapp", name: "WhatsApp", slug: "whatsapp", color: "#25D366", tagline: "Estados y foto de perfil" },
 ];
 
 export const FORMATS: SocialFormat[] = [

@@ -37,8 +37,8 @@ export function AdSlot({ slot, height = 280, className = "" }: Props) {
 
   return (
     <aside aria-label="Publicidad" className={`mx-auto w-full max-w-3xl ${className}`}>
-      <p className="mb-1 text-center text-xs uppercase tracking-wide text-neutral-600 dark:text-neutral-400">Publicidad</p>
-      <div className="overflow-hidden rounded-lg bg-neutral-100 dark:bg-neutral-900" style={{ height }}>
+      <p className="mb-1 text-center text-xs uppercase tracking-wide text-steel dark:text-haze">Publicidad</p>
+      <div className="overflow-hidden rounded-lg bg-fog dark:bg-night" style={{ height }}>
         {enabled ? (
           <ins
             className="adsbygoogle"

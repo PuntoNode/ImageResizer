@@ -50,24 +50,24 @@ export function CropEditorDialog(props: CropEditorDialogProps) {
   const ratio = ow / oh;
 
   const btn =
-    "inline-flex min-h-11 items-center justify-center gap-1 rounded-lg border border-neutral-300 px-3 text-sm font-medium hover:bg-neutral-100 disabled:opacity-50 dark:border-neutral-600 dark:hover:bg-neutral-800";
+    "inline-flex min-h-11 items-center justify-center gap-1 rounded-lg border border-line-strong px-3 text-sm font-medium hover:bg-fog disabled:opacity-50 dark:border-line-dark-strong dark:hover:bg-night-2";
 
   return (
     <dialog
       ref={ref}
       onClose={props.onClose}
       aria-labelledby="crop-dialog-title"
-      className="m-auto w-[min(100vw-1rem,42rem)] max-h-[calc(100dvh-1rem)] rounded-2xl bg-white p-0 text-neutral-900 shadow-2xl backdrop:bg-black/60 dark:bg-neutral-900 dark:text-neutral-100"
+      className="m-auto w-[min(100vw-1rem,42rem)] max-h-[calc(100dvh-1rem)] rounded-2xl bg-white p-0 text-ink shadow-2xl backdrop:bg-black/60 dark:bg-night dark:text-cloud"
     >
       {open && (
         <div className="flex flex-col gap-4 p-4 sm:p-6">
           <div>
             <h2 id="crop-dialog-title" className="text-lg font-semibold">{title}</h2>
-            {subtitle && <p className="text-sm text-neutral-600 dark:text-neutral-400">{subtitle}</p>}
+            {subtitle && <p className="text-sm text-steel dark:text-haze">{subtitle}</p>}
           </div>
 
           {props.allowModeChange !== false && (
-            <div role="radiogroup" aria-label="Modo" className="grid grid-cols-2 gap-1 rounded-xl bg-neutral-100 p-1 dark:bg-neutral-800">
+            <div role="radiogroup" aria-label="Modo" className="grid grid-cols-2 gap-1 rounded-xl bg-fog p-1 dark:bg-night-2">
               {(["cover", "contain"] as const).map((m) => (
                 <button
                   key={m}
@@ -76,7 +76,7 @@ export function CropEditorDialog(props: CropEditorDialogProps) {
                   aria-checked={mode === m}
                   onClick={() => setMode(m)}
                   className={`min-h-10 rounded-lg text-sm font-medium ${
-                    mode === m ? "bg-white shadow dark:bg-neutral-950" : "text-neutral-700 dark:text-neutral-300"
+                    mode === m ? "bg-white shadow dark:bg-ink" : "text-graphite dark:text-silver"
                   }`}
                 >
                   {m === "cover" ? "Recortar" : "Ajustar sin recortar"}
@@ -105,7 +105,7 @@ export function CropEditorDialog(props: CropEditorDialogProps) {
 
           {mode === "cover" ? (
             <>
-              <p className="text-center text-sm text-neutral-600 dark:text-neutral-400">
+              <p className="text-center text-sm text-steel dark:text-haze">
                 Arrastra la imagen para moverla. Pellizca o usa el control para acercar.
               </p>
               <div className="flex items-center gap-2">
@@ -121,7 +121,7 @@ export function CropEditorDialog(props: CropEditorDialogProps) {
                     step={0.01}
                     value={crop.zoom}
                     onChange={(e) => setCrop((c) => zoomCrop(iw, ih, ow, oh, c, Number(e.target.value)))}
-                    className="w-full accent-blue-700"
+                    className="w-full accent-brand dark:accent-brand-light"
                     aria-valuetext={`${Math.round(crop.zoom * 100)} %`}
                   />
                 </label>
@@ -134,7 +134,7 @@ export function CropEditorDialog(props: CropEditorDialogProps) {
               </div>
             </>
           ) : (
-            <p className="text-center text-sm text-neutral-600 dark:text-neutral-400">
+            <p className="text-center text-sm text-steel dark:text-haze">
               Se muestra la imagen completa. El fondo se elige en «Opciones de salida».
             </p>
           )}
@@ -147,7 +147,7 @@ export function CropEditorDialog(props: CropEditorDialogProps) {
             </button>
             <button
               type="button"
-              className="min-h-11 rounded-lg bg-blue-700 px-5 text-sm font-semibold text-white hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-700"
+              className="min-h-11 rounded-lg bg-brand px-5 text-sm font-semibold text-white hover:bg-brand-deep"
               onClick={() => props.onSave(crop, mode)}
             >
               Listo

@@ -2,7 +2,8 @@
 
 import { memo } from "react";
 import { Cropper, type CropperBackground } from "@/components/cropper/Cropper";
-import { DownloadIcon, Spinner, buttonSecondary } from "@/components/ui";
+import { PlatformIcon } from "@/components/icons/PlatformIcon";
+import { DownloadIcon, Spinner } from "@/components/ui";
 import type { Platform, SocialFormat } from "@/config/formats";
 import type { CropState, FitMode } from "@/lib/crop";
 
@@ -21,32 +22,21 @@ interface Props {
   onDownload: (id: string) => void;
 }
 
-const PREVIEW_H = 11; // rem
+const PREVIEW_H = 10; // rem
 
-/** Tarjeta con la vista previa de un formato y sus acciones. */
+/** Tarjeta de un formato: vista previa (tocar = ajustar encuadre), nombre y descarga. */
 export const FormatCard = memo(function FormatCard(p: Props) {
   const { format: f } = p;
   const title = `${p.platform.name}: ${f.name}`;
   return (
-    <li className="flex flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-900">
-      <div className="px-4 pt-3">
-        <h3 className="flex items-center gap-2 text-sm font-semibold">
-          <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: p.platform.color }} />
-          {title}
-        </h3>
-        <p className="text-xs text-neutral-600 dark:text-neutral-400">
-          {f.width} × {f.height} px · {f.ratio}
-          {p.mode === "contain" && " · sin recortar"}
-        </p>
-      </div>
-
+    <li className="group/card flex flex-col rounded-2xl border border-line bg-white p-2 dark:border-line-dark dark:bg-night">
       <button
         type="button"
         onClick={() => p.onEdit(f.id)}
         disabled={p.disabled}
-        className="group mx-4 my-3 flex items-center justify-center rounded-lg bg-neutral-100 p-2 focus-visible:outline-3 focus-visible:outline-blue-600 dark:bg-neutral-800"
-        style={{ height: `${PREVIEW_H}rem` }}
         aria-label={`Ajustar encuadre de ${title}`}
+        className="group relative flex items-center justify-center overflow-hidden rounded-xl bg-fog p-3 focus-visible:outline-3 focus-visible:outline-brand dark:bg-night-2 dark:focus-visible:outline-brand-light"
+        style={{ height: `${PREVIEW_H}rem` }}
       >
         <Cropper
           src={p.src}
@@ -59,26 +49,38 @@ export const FormatCard = memo(function FormatCard(p: Props) {
           background={p.background}
           guide={f.circle ? "circle" : "none"}
           alt=""
-          className="rounded-md shadow-sm transition-transform group-hover:scale-[1.02]"
-          style={{
-            width: `min(100%, ${((PREVIEW_H - 1) * f.width) / f.height}rem)`,
-          }}
+          className="rounded-md shadow-sm"
+          style={{ width: `min(100%, ${((PREVIEW_H - 1.5) * f.width) / f.height}rem)` }}
         />
+        <span className="pointer-events-none absolute inset-x-2 bottom-2 rounded-lg bg-ink/85 py-1 text-center text-xs font-semibold text-cloud opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+          Ajustar encuadre
+        </span>
       </button>
 
-      <div className="mt-auto grid grid-cols-2 gap-2 px-4 pb-4">
-        <button type="button" className={`${buttonSecondary} text-sm`} onClick={() => p.onEdit(f.id)} disabled={p.disabled}>
-          Ajustar
-        </button>
+      <p className="flex items-center gap-1.5 px-1.5 pt-2.5 text-xs font-semibold text-steel dark:text-haze">
+        <PlatformIcon id={p.platform.id} colored className="h-3.5 w-3.5 shrink-0" />
+        <span className="truncate">{p.platform.name}</span>
+      </p>
+      <div className="flex items-end gap-2 px-1.5 pb-0.5 pt-0.5">
+        <div className="min-w-0 flex-1">
+          <h3 className="text-sm font-bold leading-tight">
+            <span className="sr-only">{p.platform.name}: </span>
+            {f.name}
+          </h3>
+          <p className="font-mono text-xs text-steel dark:text-haze">
+            {f.width}×{f.height}
+            {p.mode === "contain" && " · sin recortar"}
+          </p>
+        </div>
         <button
           type="button"
-          className={`${buttonSecondary} text-sm`}
           onClick={() => p.onDownload(f.id)}
           disabled={p.disabled}
           aria-label={`Descargar ${title}`}
+          title="Descargar"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-graphite hover:bg-fog hover:text-ink focus-visible:outline-3 focus-visible:outline-brand disabled:opacity-50 dark:text-silver dark:hover:bg-night-2 dark:hover:text-cloud dark:focus-visible:outline-brand-light"
         >
-          {p.busy ? <Spinner className="h-4 w-4" /> : <DownloadIcon />}
-          Descargar
+          {p.busy ? <Spinner className="h-4 w-4" /> : <DownloadIcon className="h-5 w-5" />}
         </button>
       </div>
     </li>

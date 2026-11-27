@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Hoja de marca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root { --ink:#0B1120; --slate:#151D2E; --indigo:#3B3FB8; --indigo-hover:#2F3399; --indigo-light:#8D92F2; --amber:#E8A33D; --pine:#0F7A6C; --mint:#4FD1B5; --mist:#F5F6FA; --steel:#566174; --haze:#9AA3B5; --cloud:#E6E8EF; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Manrope, system-ui, sans-serif; background: var(--mist); color: var(--ink); }
+  main { max-width: 1080px; margin: 0 auto; padding: 40px 16px 64px; display: grid; gap: 28px; }
+  h1 { font-size: 32px; font-weight: 800; margin: 0; letter-spacing: -0.02em; }
+  h2 { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--steel); margin: 0 0 14px; }
+  .card { background: #fff; border: 1px solid #E3E6EE; border-radius: 18px; padding: 28px; }
+  .dark { background: var(--ink); border-color: var(--slate); color: var(--cloud); }
+  .dark h2 { color: var(--haze); }
+  .row { display: flex; flex-wrap: wrap; gap: 28px; align-items: center; }
+  .grid2 { display: grid; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .logo { height: 56px; max-width: 100%; }
+  .mono { color: var(--ink); }
+  .icons img { display: block; }
+  .icons figure { margin: 0; text-align: center; font-size: 12px; color: var(--steel); }
+  .swatches { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .sw { border-radius: 14px; overflow: hidden; border: 1px solid #E3E6EE; background: #fff; }
+  .sw div { height: 84px; }
+  .sw p { margin: 0; padding: 10px 12px; font-size: 13px; line-height: 1.4; }
+  .sw b { display: block; font-size: 14px; }
+  code { font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
+  .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: 12px; background: var(--indigo); color: #fff; font: 700 16px Manrope, sans-serif; border: 0; }
+  .btn.ghost { background: transparent; color: var(--ink); border: 1px solid #CDD2DE; }
+  .dark .btn.ghost { color: var(--cloud); border-color: #2A3448; }
+  .badge { display: inline-flex; gap: 8px; align-items: center; padding: 6px 14px; border-radius: 999px; font-size: 14px; font-weight: 600; background: #E7F5F2; color: var(--pine); }
+  .dark .badge { background: #0E2A27; color: var(--mint); }
+  .type p { margin: 0 0 8px; }
+  .muted { color: var(--steel); }
+  .dark .muted { color: var(--haze); }
+  .link { color: var(--indigo); font-weight: 600; }
+  .dark .link { color: var(--indigo-light); }
+</style>
+</head>
+<body>
+<main>
+  <header class="row" style="justify-content:space-between">
+    <h1>Hoja de marca</h1>
+    <span class="muted">Molinete de recorte · v1</span>
+  </header>
+
+  <section class="grid2">
+    <div class="card">
+      <h2>Logo · fondo claro</h2>
+      <img class="logo" src="logo-horizontal.svg" alt="Logo en fondo claro" />
+    </div>
+    <div class="card dark">
+      <h2>Logo · fondo oscuro</h2>
+      <img class="logo" src="logo-horizontal-oscuro.svg" alt="Logo en fondo oscuro" />
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Símbolo, ícono y tamaños pequeños</h2>
+    <div class="row icons">
+      <figure><img src="simbolo.svg" width="120" height="120" alt="" /><figcaption>Símbolo</figcaption></figure>
+      <figure><img src="icono-app.svg" width="120" height="120" alt="" /><figcaption>Ícono de app</figcaption></figure>
+      <figure><img src="icono-app.svg" width="48" height="48" alt="" /><figcaption>48 px</figcaption></figure>
+      <figure><img src="icono-app.svg" width="32" height="32" alt="" /><figcaption>32 px</figcaption></figure>
+      <figure><img src="icono-app.svg" width="16" height="16" alt="" /><figcaption>16 px</figcaption></figure>
+      <figure><img src="simbolo-mono.svg" width="64" height="64" alt="" style="filter:none" /><figcaption>Monocromo</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Paleta</h2>
+    <div class="swatches">
+      <div class="sw"><div style="background:#0B1120"></div><p><b>Medianoche</b><code>#0B1120</code><br />Texto principal · fondo oscuro</p></div>
+      <div class="sw"><div style="background:#151D2E"></div><p><b>Pizarra</b><code>#151D2E</code><br />Superficies en modo oscuro</p></div>
+      <div class="sw"><div style="background:#3B3FB8"></div><p><b>Índigo</b><code>#3B3FB8</code><br />Principal · botones (8,1:1)</p></div>
+      <div class="sw"><div style="background:#2F3399"></div><p><b>Índigo profundo</b><code>#2F3399</code><br />Hover / presionado</p></div>
+      <div class="sw"><div style="background:#8D92F2"></div><p><b>Índigo claro</b><code>#8D92F2</code><br />Enlaces y símbolo en oscuro</p></div>
+      <div class="sw"><div style="background:#E8A33D"></div><p><b>Ámbar</b><code>#E8A33D</code><br />Acento · solo gráfico</p></div>
+      <div class="sw"><div style="background:#0F7A6C"></div><p><b>Pino</b><code>#0F7A6C</code><br />Éxito / privacidad</p></div>
+      <div class="sw"><div style="background:#4FD1B5"></div><p><b>Menta</b><code>#4FD1B5</code><br />Éxito en modo oscuro</p></div>
+      <div class="sw"><div style="background:#F5F6FA"></div><p><b>Niebla</b><code>#F5F6FA</code><br />Fondo claro</p></div>
+      <div class="sw"><div style="background:#566174"></div><p><b>Acero</b><code>#566174</code><br />Texto secundario claro</p></div>
+      <div class="sw"><div style="background:#9AA3B5"></div><p><b>Bruma</b><code>#9AA3B5</code><br />Texto secundario oscuro</p></div>
+      <div class="sw"><div style="background:#E6E8EF"></div><p><b>Nube</b><code>#E6E8EF</code><br />Texto principal oscuro</p></div>
+    </div>
+  </section>
+
+  <section class="grid2">
+    <div class="card type">
+      <h2>Tipografía · Manrope</h2>
+      <p style="font-size:34px;font-weight:800;letter-spacing:-0.02em;line-height:1.1">Tus fotos, a la medida de cada red</p>
+      <p style="font-size:18px;font-weight:500">Recorta, ajusta y descarga en un clic.</p>
+      <p class="muted">Texto de apoyo en Manrope 400. Áá Éé Íí Óó Úú Ññ ¿? ¡! 0123456789</p>
+      <p><a class="link" href="#">Ver medidas de Instagram</a></p>
+    </div>
+    <div class="card dark type">
+      <h2>En uso · modo oscuro</h2>
+      <p class="badge">● Tus imágenes no salen de tu dispositivo</p>
+      <p style="font-size:24px;font-weight:800;margin-top:12px">Sube tu imagen</p>
+      <p class="muted">JPG, PNG, WebP o HEIC.</p>
+      <div class="row" style="gap:12px"><button class="btn">Elegir imagen</button><button class="btn ghost">Pegar imagen</button></div>
+    </div>
+  </section>
+
+  <section class="card type">
+    <h2>En uso · modo claro</h2>
+    <p class="badge">● Tus imágenes no salen de tu dispositivo</p>
+    <div class="row" style="gap:12px;margin-top:12px"><button class="btn">Descargar todas (ZIP)</button><button class="btn ghost">Ajustar</button></div>
+  </section>
+</main>
+</body>
+</html>

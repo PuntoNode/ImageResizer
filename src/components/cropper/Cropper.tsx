@@ -160,9 +160,9 @@ export function Cropper({
   return (
     <div
       ref={frameRef}
-      className={`relative overflow-hidden select-none bg-neutral-200 dark:bg-neutral-800 ${
+      className={`relative overflow-hidden select-none bg-line dark:bg-night-2 ${
         interactive
-          ? "cursor-grab touch-none active:cursor-grabbing focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+          ? "cursor-grab touch-none active:cursor-grabbing focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-brand dark:focus-visible:outline-brand-light"
           : ""
       } ${className}`}
       style={{ aspectRatio: `${ow} / ${oh}`, ...style }}

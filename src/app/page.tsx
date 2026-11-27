@@ -18,7 +18,8 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <ToolPage
-      title="Redimensionar imágenes para redes sociales"
+      title="Redimensionar imágenes para"
+      highlight="redes sociales"
       intro="Sube una foto y obtén al instante todas las versiones para Instagram, YouTube, TikTok, Facebook, X, LinkedIn y WhatsApp. Gratis y sin registro."
     />
   );

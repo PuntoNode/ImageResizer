@@ -33,7 +33,8 @@ export default async function PlatformPage({ params }: { params: Promise<Params>
   return (
     <ToolPage
       platform={platform}
-      title={`Redimensionar imágenes para ${platform.name}`}
+      title="Redimensionar imágenes para"
+      highlight={platform.name}
       intro={`Sube una foto y descárgala en todas las medidas de ${platform.name}, con el encuadre que tú elijas. Gratis y sin subir tus imágenes.`}
     />
   );
