@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  @apply bg-neutral-50 text-neutral-900 antialiased dark:bg-neutral-950 dark:text-neutral-100;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Tipografía del texto explicativo (sin el plugin typography, para no sumar dependencias). */
+@layer components {
+  .prose-content h2 {
+    @apply mb-3 text-2xl font-bold tracking-tight;
+  }
+  .prose-content p {
+    @apply mb-3 leading-relaxed;
+  }
+  .prose-content ol {
+    @apply mb-3 list-decimal space-y-2 pl-5 leading-relaxed;
+  }
+  .prose-content ul {
+    @apply mb-3 list-disc space-y-1 pl-5;
+  }
+  .prose-content a {
+    @apply text-blue-700 underline underline-offset-2 dark:text-blue-400;
+  }
+}
+
+:focus-visible {
+  outline-color: var(--color-blue-600);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

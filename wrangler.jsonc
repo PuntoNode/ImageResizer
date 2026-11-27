@@ -1,0 +1,11 @@
+// Despliegue como sitio estático en Cloudflare Workers (plan gratuito).
+// Solo sirve los archivos de `out/`: no hay código de servidor.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "redimensionador-imagenes",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}

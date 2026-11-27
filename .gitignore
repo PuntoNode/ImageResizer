@@ -1,0 +1,22 @@
+# dependencias
+/node_modules
+
+# Next.js
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Cloudflare / Wrangler
+/.wrangler/
+
+# variables de entorno locales
+.env*.local
+.env
+
+# sistema / editores
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
