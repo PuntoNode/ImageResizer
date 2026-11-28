@@ -7,6 +7,7 @@ import { LockIcon } from "@/components/ui";
 import { LOCALE_STORAGE_KEY, parsePath, pathFor, paths, type Locale } from "@/i18n";
 import { useI18n } from "@/i18n/I18nProvider";
 import { THEME_STORAGE_KEY, type Theme } from "@/lib/theme";
+import { ToolLink } from "./ToolLink";
 
 /** Enlace a la misma página en el otro idioma; recuerda la elección para próximas visitas. */
 function LanguageSwitch({ className = "" }: { className?: string }) {
@@ -123,8 +124,7 @@ export function SiteHeader() {
           </span>
           <ThemeToggle />
           <LanguageSwitch />
-          <a
-            href="#herramienta"
+          <ToolLink
             aria-label={t.nav.upload}
             className="inline-flex min-h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-lg bg-white px-3 text-sm font-bold text-ink hover:bg-cloud focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-light sm:px-4"
           >
@@ -133,7 +133,7 @@ export function SiteHeader() {
             </svg>
             <span className="sm:hidden">{t.nav.uploadShort}</span>
             <span className="hidden sm:inline">{t.nav.upload}</span>
-          </a>
+          </ToolLink>
           <button
             type="button"
             aria-expanded={mobileOpen}

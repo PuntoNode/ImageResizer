@@ -32,7 +32,16 @@ export function ToolPage({ locale, platform }: Props) {
   // Datos estructurados: organización y sitio (con logo), la aplicación y, en las páginas por red, la ruta de navegación.
   const homeUrl = `${SITE.url}${paths.home(locale)}`;
   const pageUrl = platform ? `${SITE.url}${paths.platform(locale, platform.slug)}` : homeUrl;
-  const org = { "@type": "Organization", "@id": `${SITE.url}/#organization`, name: t.meta.siteName, url: `${SITE.url}/`, logo: `${SITE.url}/logo.png` };
+  // Responsable del sitio (PuntoNode), con correo de contacto: Google y AdSense valoran saber quién está detrás.
+  const org = {
+    "@type": "Organization",
+    "@id": `${SITE.url}/#organization`,
+    name: SITE.owner.name,
+    email: SITE.owner.email,
+    url: `${SITE.url}/`,
+    logo: `${SITE.url}/logo.png`,
+    contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: SITE.owner.email, availableLanguage: ["es", "en"] },
+  };
   const graph: Record<string, unknown>[] = [
     org,
     {

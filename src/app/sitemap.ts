@@ -14,7 +14,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pages: { page: PageRef; priority: number; changeFrequency: "monthly" | "yearly" }[] = [
     { page: { kind: "home" }, priority: 1, changeFrequency: "monthly" },
     ...PLATFORMS.map((p) => ({ page: { kind: "platform", slug: p.slug } as PageRef, priority: 0.8, changeFrequency: "monthly" as const })),
+    { page: { kind: "about" }, priority: 0.4, changeFrequency: "yearly" },
     { page: { kind: "privacy" }, priority: 0.2, changeFrequency: "yearly" },
+    { page: { kind: "terms" }, priority: 0.2, changeFrequency: "yearly" },
   ];
 
   return pages.flatMap(({ page, priority, changeFrequency }) =>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE } from "@/config/site";
 import { getDict, type Locale } from "@/i18n";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -21,6 +22,8 @@ const COPY = {
     usageH: "Datos de uso",
     usage:
       "El proveedor de alojamiento puede registrar datos técnicos básicos (como la dirección IP y el navegador) para mantener el servicio seguro. No usamos esos datos para identificarte.",
+    contactH: "Responsable y contacto",
+    contact: (name: string, owner: string) => `${name} es un sitio operado por ${owner}. Si tienes preguntas sobre esta política o sobre tus datos, escríbenos a`,
   },
   en: {
     title: "Privacy policy",
@@ -40,6 +43,8 @@ const COPY = {
     usageH: "Usage data",
     usage:
       "The hosting provider may log basic technical data (such as IP address and browser) to keep the service secure. We don't use that data to identify you.",
+    contactH: "Who runs this site and contact",
+    contact: (name: string, owner: string) => `${name} is run by ${owner}. If you have questions about this policy or your data, write to us at`,
   },
 } as const;
 
@@ -76,6 +81,11 @@ export function PrivacyPage({ locale }: { locale: Locale }) {
 
       <h2>{c.usageH}</h2>
       <p>{c.usage}</p>
+
+      <h2>{c.contactH}</h2>
+      <p>
+        {c.contact(name, SITE.owner.name)} <a href={`mailto:${SITE.owner.email}`}>{SITE.owner.email}</a>.
+      </p>
     </article>
   );
 }

@@ -2,7 +2,9 @@ import { PlatformIcon } from "@/components/icons/PlatformIcon";
 import { Logo, LogoMark } from "@/components/Logo";
 import { LockIcon } from "@/components/ui";
 import { FORMATS, PLATFORMS } from "@/config/formats";
+import { SITE } from "@/config/site";
 import { getDict, paths, type Locale } from "@/i18n";
+import { ToolLink } from "./ToolLink";
 
 const heading = "mb-4 text-xs font-bold uppercase tracking-[0.14em] text-cloud";
 const link = "inline-flex min-h-7 items-center rounded hover:text-cloud focus-visible:outline-2 focus-visible:outline-brand-light";
@@ -23,12 +25,9 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           <LogoMark inverted className="h-12 w-12" />
           <p className="max-w-2xl text-3xl font-extrabold tracking-tight text-balance text-cloud sm:text-4xl">{f.ctaTitle}</p>
           <p className="max-w-xl text-base text-haze">{f.ctaText(FORMATS.length, PLATFORMS.length)}</p>
-          <a
-            href="#herramienta"
-            className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-white px-6 text-base font-bold text-ink hover:bg-cloud focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-light"
-          >
+          <ToolLink className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-white px-6 text-base font-bold text-ink hover:bg-cloud focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-light">
             {f.ctaButton}
-          </a>
+          </ToolLink>
           <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
             {f.trust.map((item) => (
               <li key={item} className="flex items-center gap-2">
@@ -71,6 +70,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             <li><a href={`${home}#como-funciona`} className={link}>{t.nav.howItWorks}</a></li>
             <li><a href={`${home}#medidas`} className={link}>{f.sizesGuide}</a></li>
             <li><a href={`${home}#preguntas`} className={link}>{f.faq}</a></li>
+            <li><a href={paths.about(locale)} className={link}>{f.about}</a></li>
           </ul>
         </nav>
 
@@ -79,6 +79,8 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             <p id="footer-legal" className={heading}>{f.legal}</p>
             <ul className="grid gap-1">
               <li><a href={paths.privacy(locale)} className={link}>{f.privacy}</a></li>
+              <li><a href={paths.terms(locale)} className={link}>{f.terms}</a></li>
+              <li><a href={`mailto:${SITE.owner.email}`} className={link}>{f.contact}</a></li>
             </ul>
           </nav>
           <nav aria-labelledby="footer-idioma">
@@ -94,7 +96,9 @@ export function SiteFooter({ locale }: { locale: Locale }) {
       {/* Barra inferior */}
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-6 text-xs sm:flex-row sm:items-center sm:justify-between">
-          <p>{f.rights(year, t.meta.siteName)}</p>
+          <p>
+            {f.rights(year, t.meta.siteName)} {f.madeBy} <span className="font-semibold text-cloud">{SITE.owner.name}</span>.
+          </p>
           <a href="#contenido" className={`gap-1.5 self-start ${link}`}>
             {f.backToTop}
             <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden>
