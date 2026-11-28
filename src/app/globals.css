@@ -73,6 +73,19 @@ body {
   }
 }
 
+/*
+ * Rendimiento: las secciones bajo la herramienta no se dibujan hasta acercarse a la pantalla.
+ * El margen vertical negativo + relleno evita que se recorten sombras y elevaciones al pasar el cursor.
+ */
+@layer components {
+  .cv-auto {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 900px;
+    margin-block: -2rem;
+    padding-block: 2rem;
+  }
+}
+
 /* ---------- Motivos visuales de la marca ---------- */
 
 /* Rejilla técnica de fondo (portada). */

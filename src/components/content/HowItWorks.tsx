@@ -1,30 +1,17 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { PhotoScene } from "@/components/hero/PhotoScene";
 import { PlatformIcon } from "@/components/icons/PlatformIcon";
 import { DownloadIcon, SectionHeading } from "@/components/ui";
 import type { PlatformId } from "@/config/formats";
-
-const STEPS = [
-  {
-    title: "Sube tu foto",
-    text: "Arrástrala, elígela de tu galería o pégala. Acepta JPG, PNG, WebP y HEIC (fotos de iPhone).",
-  },
-  {
-    title: "Elige redes y encuadra",
-    text: "Toca las redes que usas. Cada recorte empieza centrado y puedes moverlo o hacer zoom, o mostrar la foto completa con fondo.",
-  },
-  {
-    title: "Descarga todo",
-    text: "Baja cada imagen por separado o todas juntas en un ZIP, en JPG, PNG o WebP.",
-  },
-];
+import { useI18n } from "@/i18n/I18nProvider";
 
 const DURATION = 6000;
 
 /** Demostración animada de cada paso (decorativa). */
 function Demo({ step }: { step: number }) {
+  const t = useI18n().t.howItWorks;
   if (step === 0) {
     return (
       <div className="flex h-full flex-col items-center justify-center gap-5 p-6">
@@ -39,10 +26,10 @@ function Demo({ step }: { step: number }) {
             <PhotoScene id="demo1b" className="h-full w-full" />
           </span>
           <span className="text-left">
-            <span className="block text-sm font-bold text-cloud">retrato.jpg</span>
+            <span className="block text-sm font-bold text-cloud">{t.demoFile}</span>
             <span className="font-mono text-xs text-haze">4000 × 3000 px</span>
           </span>
-          <span className="ml-2 rounded-md bg-pine-shade px-2 py-0.5 text-xs font-bold text-mint">Lista</span>
+          <span className="ml-2 rounded-md bg-pine-shade px-2 py-0.5 text-xs font-bold text-mint">{t.demoReady}</span>
         </div>
       </div>
     );
@@ -76,11 +63,8 @@ function Demo({ step }: { step: number }) {
     );
   }
 
-  const files = [
-    { name: "retrato-instagram-vertical-1080x1350.jpg", size: "412 KB" },
-    { name: "retrato-tiktok-video-1080x1920.jpg", size: "538 KB" },
-    { name: "retrato-youtube-miniatura-1280x720.jpg", size: "301 KB" },
-  ];
+  const sizes = ["412 KB", "538 KB", "301 KB"];
+  const files = t.demoFiles.map((name, i) => ({ name, size: sizes[i] }));
   return (
     <div className="flex h-full flex-col justify-center gap-3 p-6">
       {files.map((f, i) => (
@@ -99,10 +83,10 @@ function Demo({ step }: { step: number }) {
       <div className="anim-fade-up mt-2 rounded-xl bg-brand p-3 text-white" style={{ animationDelay: "0.8s" }}>
         <div className="flex items-center justify-between text-sm font-bold">
           <span className="flex items-center gap-2">
-            <DownloadIcon className="h-4 w-4" /> retrato-redes-sociales.zip
+            <DownloadIcon className="h-4 w-4" /> {t.demoZip}
           </span>
           <span className="anim-pop font-mono text-xs" style={{ animationDelay: "2.2s" }}>
-            ✓ Listo
+            {t.demoDone}
           </span>
         </div>
         <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/20">
@@ -115,27 +99,37 @@ function Demo({ step }: { step: number }) {
 
 /** "Cómo funciona": pasos que avanzan solos (con barra de progreso) y una demostración de cada uno. */
 export function HowItWorks({ target }: { target: string }) {
+  const t = useI18n().t.howItWorks;
+  const STEPS = t.steps;
   const [step, setStep] = useState(0);
   const [auto, setAuto] = useState(true);
   const [paused, setPaused] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setAuto(false);
+    // Solo avanza mientras la sección está en pantalla (ahorra CPU y el usuario ve el paso 1 al llegar).
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") return setVisible(true);
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.35 });
+    io.observe(el);
+    return () => io.disconnect();
   }, []);
 
   useEffect(() => {
-    if (!auto || paused) return;
-    const t = setTimeout(() => setStep((s) => (s + 1) % STEPS.length), DURATION);
-    return () => clearTimeout(t);
-  }, [step, auto, paused]);
+    if (!auto || paused || !visible) return;
+    const timer = setTimeout(() => setStep((s) => (s + 1) % STEPS.length), DURATION);
+    return () => clearTimeout(timer);
+  }, [step, auto, paused, visible, STEPS.length]);
 
   return (
-    <section aria-labelledby="como-funciona" className="scroll-mt-24">
+    <section ref={ref} aria-labelledby="como-funciona" className="cv-auto scroll-mt-24">
       <SectionHeading
         id="como-funciona"
-        eyebrow="Cómo funciona"
-        title={`Tus fotos listas para ${target} en tres pasos`}
-        intro="Sin instalar nada, sin crear cuentas y sin esperar a que nada se suba."
+        eyebrow={t.eyebrow}
+        title={t.title(target)}
+        intro={t.intro}
       />
 
       <div
@@ -185,7 +179,7 @@ export function HowItWorks({ target }: { target: string }) {
                       <span
                         key={step}
                         className="block h-full origin-left bg-brand dark:bg-brand-light"
-                        style={{ animation: `grow-x ${DURATION}ms linear both`, animationPlayState: paused ? "paused" : "running" }}
+                        style={{ animation: `grow-x ${DURATION}ms linear both`, animationPlayState: paused || !visible ? "paused" : "running" }}
                       />
                     </span>
                   )}

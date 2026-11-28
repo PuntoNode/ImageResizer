@@ -78,23 +78,35 @@ COOP/COEP** (`Cross-Origin-Opener-Policy` / `Cross-Origin-Embedder-Policy`): blo
 ```
 src/
   config/
-    formats.ts        ← medidas por red social (editar aquí; incluye fecha de verificación)
-    site.ts           ← dominio, nombre y AdSense
+    formats.ts        ← medidas por red social, con nombres en es/en (incluye fecha de verificación)
+    seo.ts / seo.en.ts← títulos, descripciones, consejos y preguntas de cada red, por idioma
+    site.ts           ← dominio y AdSense
+  i18n/
+    config.ts         ← idiomas, rutas de cada idioma y hreflang
+    es.ts / en.ts     ← todos los textos de la interfaz (en.ts debe tener las mismas claves)
+    I18nProvider.tsx  ← da el idioma a los componentes de cliente
   lib/
     crop.ts           ← geometría de recorte pura (compartida por vista previa y render)
     zip.ts            ← creador de ZIP mínimo
-    download.ts       ← descargas, nombres de archivo, detección de WebP
+    filenames.ts      ← nombres de los archivos descargados
+    download.ts       ← descargas y detección de WebP
+    metadata.ts       ← metadatos por página (canonical, hreflang, Open Graph)
     image/
       image.worker.ts ← decodifica y genera cada formato con OffscreenCanvas
       engine.ts       ← cliente con promesas del worker
-      open.ts         ← validación, HEIC y mensajes de error en español
+      open.ts         ← validación, HEIC y códigos de error (el texto está en i18n)
   components/
     cropper/          ← <Cropper> y <CropEditorDialog> reutilizables
     resizer/          ← herramienta (subida, selector, opciones, tarjetas)
     content/          ← texto SEO, tabla de medidas y FAQ (FAQPage)
     ads/AdSlot.tsx    ← espacio publicitario de altura fija
-    ToolPage.tsx      ← plantilla de página (home y /redimensionar/[plataforma]/)
-  app/                ← rutas, sitemap.ts, robots.ts, ads.txt, imagen OG
+    layout/           ← SiteShell (html por idioma + detección), encabezado y pie
+    ToolPage.tsx      ← plantilla de página (inicio y páginas por red, en ambos idiomas)
+  app/
+    (es)/             ← páginas en español: /, /redimensionar/[plataforma]/, /privacidad/
+    en/               ← páginas en inglés: /en/, /en/resize/[platform]/, /en/privacy/
+    global-not-found.tsx ← 404 bilingüe
+    sitemap.ts, robots.ts, manifest.ts, ads.txt, og*.png, logo.png, apple-touch-icon.png
 ```
 
 ### Marca (logo, colores y tipografía)
@@ -104,7 +116,33 @@ src/
   No uses las paletas por defecto de Tailwind (`blue-*`, `neutral-*`).
 - Tipografía: Manrope (`next/font`, alojada en el propio sitio). Para la imagen OG se usan los
   archivos de `src/assets/fonts/` (licencia OFL).
-- El logo del encabezado está en `src/components/Logo.tsx` y toma el nombre de `SITE.name`.
+- El logo del encabezado está en `src/components/Logo.tsx` y toma el nombre de `t.meta.siteName` (src/i18n).
+
+### Idiomas (español e inglés)
+
+- Español en la raíz (`/`) e inglés en `/en/`. Cada página tiene su equivalente, enlazado con
+  `hreflang` en el `<head>` y en el sitemap, y su propio `<html lang>`.
+- **Detección automática, gratis y sin servidor:** en la primera visita, un pequeño script lee el idioma
+  preferido del navegador (`navigator.languages`) y, si es inglés o español, lleva a esa versión y lo
+  recuerda en `localStorage`. El selector ES/EN del encabezado cambia de idioma y guarda la elección.
+  No se aplica a buscadores ni a herramientas de medición, para que indexen los dos idiomas.
+- Para cambiar un texto, edita `src/i18n/es.ts` y `src/i18n/en.ts`. Si falta una clave en inglés,
+  el build falla.
+
+### Nombres de los archivos descargados
+
+Patrón (en `src/lib/filenames.ts`), con las palabras en el idioma de la página:
+
+```
+{foto}_{red}-{formato}_{ancho}x{alto}[_sin-recortar].{ext}
+atardecer_instagram-historia-reel_1080x1920.jpg
+sunset_youtube-thumbnail_1280x720_uncropped.png
+```
+
+- Solo minúsculas, números, `-` y `_` (sin acentos ni espacios): funciona en cualquier sistema y web.
+- Una imagen pegada sin nombre se llama `imagen-2026-11-27-1530` para no pisar descargas anteriores.
+- El ZIP se llama `{foto}_redes-sociales_{fecha}.zip` y, si hay varias redes, ordena cada una en su carpeta.
+- El nombre corto de cada formato es el campo `file` en `formats.ts`.
 
 ### Actualizar medidas
 
@@ -113,8 +151,9 @@ compilar. La tabla, las preguntas frecuentes y las páginas por plataforma se ac
 
 ### Agregar una página por plataforma
 
-Las páginas `/redimensionar/[plataforma]/` se generan a partir de `PLATFORMS` en `formats.ts`.
-Agrega la plataforma y sus formatos y se creará la página, su entrada en el sitemap y los enlaces.
+Las páginas `/redimensionar/[plataforma]/` y `/en/resize/[platform]/` se generan a partir de
+`PLATFORMS` en `formats.ts`. Agrega la plataforma, sus formatos y sus textos en `seo.ts` y
+`seo.en.ts`, y se crearán las dos páginas, sus entradas en el sitemap y los enlaces.
 
 ### Reutilizar el recortador (p. ej. fotos para documentos)
 

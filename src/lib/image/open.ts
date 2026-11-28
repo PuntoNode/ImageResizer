@@ -1,20 +1,14 @@
 import type { ImageEngine } from "./engine";
 import type { LoadedImage } from "./types";
 
-/** Error con mensaje listo para mostrar al usuario. */
-export class UserError extends Error {}
+/** Errores que se muestran al usuario. El texto de cada uno está en los diccionarios (t.errors). */
+export type ErrorCode = "unsupported" | "tooBig" | "decode" | "heic" | "render" | "oldBrowser" | "noClipboardImage" | "clipboardDenied";
 
-export const MESSAGES = {
-  unsupported: "Ese archivo no es una imagen compatible. Usa una foto JPG, PNG, WebP o HEIC.",
-  tooBig: "La imagen pesa demasiado (máximo 60 MB). Prueba con una versión más liviana.",
-  decode: "No pudimos abrir la imagen. Puede estar dañada; intenta con otra.",
-  heic: "No pudimos convertir la foto HEIC. Prueba exportarla como JPG desde tu teléfono.",
-  render: "Algo falló al crear las imágenes. Intenta de nuevo o elige menos formatos.",
-  oldBrowser:
-    "Tu navegador es demasiado antiguo para esta herramienta. Actualízalo o usa Chrome, Safari o Firefox recientes.",
-  noClipboardImage: "No encontramos ninguna imagen en el portapapeles. Copia una imagen e intenta de nuevo.",
-  clipboardDenied: "No pudimos leer el portapapeles. Pega la imagen con Ctrl+V (o mantén pulsado y elige Pegar).",
-} as const;
+export class UserError extends Error {
+  constructor(public code: ErrorCode) {
+    super(code);
+  }
+}
 
 const MAX_BYTES = 60 * 1024 * 1024;
 const OK_TYPES = ["image/jpeg", "image/png", "image/webp", "image/heic", "image/heif"];
@@ -37,8 +31,8 @@ export function isAcceptedFile(file: File): boolean {
  * cargado solo cuando hace falta).
  */
 export async function openImage(engine: ImageEngine, file: File): Promise<LoadedImage> {
-  if (!isAcceptedFile(file)) throw new UserError(MESSAGES.unsupported);
-  if (file.size > MAX_BYTES) throw new UserError(MESSAGES.tooBig);
+  if (!isAcceptedFile(file)) throw new UserError("unsupported");
+  if (file.size > MAX_BYTES) throw new UserError("tooBig");
 
   const alpha = file.type === "image/png" || file.type === "image/webp" || /\.(png|webp)$/i.test(file.name);
   const heic = /hei[cf]/i.test(file.type) || /\.hei[cf]$/i.test(file.name) || (await hasHeicSignature(file));
@@ -46,7 +40,7 @@ export async function openImage(engine: ImageEngine, file: File): Promise<Loaded
   try {
     return await engine.load(file, alpha);
   } catch {
-    if (!heic) throw new UserError(MESSAGES.decode);
+    if (!heic) throw new UserError("decode");
   }
 
   try {
@@ -54,6 +48,6 @@ export async function openImage(engine: ImageEngine, file: File): Promise<Loaded
     const bitmap = await heicTo({ blob: file, type: "bitmap" });
     return await engine.loadBitmap(bitmap, false);
   } catch {
-    throw new UserError(MESSAGES.heic);
+    throw new UserError("heic");
   }
 }

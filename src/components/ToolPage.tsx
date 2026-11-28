@@ -4,38 +4,69 @@ import { FormatMorph } from "@/components/hero/FormatMorph";
 import { ResizerTool } from "@/components/resizer/ResizerTool";
 import { PrivacyBadge } from "@/components/ui";
 import { FORMATS, PLATFORMS, type Platform } from "@/config/formats";
+import { PLATFORM_SEO } from "@/config/seo";
 import { SITE } from "@/config/site";
+import { getDict, paths, type Locale } from "@/i18n";
 
 interface Props {
-  /** Título del H1; `highlight` se muestra resaltado al final. */
-  title: string;
-  highlight: string;
-  intro: string;
+  locale: Locale;
   platform?: Platform;
 }
 
-/** Plantilla común: página principal y páginas por red social. */
-export function ToolPage({ title, highlight, intro, platform }: Props) {
+/** Plantilla común: página principal y páginas por red social, en cualquier idioma. */
+export function ToolPage({ locale, platform }: Props) {
+  const t = getDict(locale);
+  const title = t.hero.title;
+  const highlight = platform ? platform.name : t.hero.homeHighlight;
+  const intro = platform ? PLATFORM_SEO[locale][platform.id].intro : t.hero.homeIntro;
+
   const formats = platform ? FORMATS.filter((f) => f.platform === platform.id) : FORMATS;
   const initial = platform ? formats.map((f) => f.id) : FORMATS.filter((f) => f.popular && f.platform === "instagram").map((f) => f.id);
 
   const stats = [
-    { value: formats.length, label: "formatos listos" },
-    { value: platform ? "1 clic" : PLATFORMS.length, label: platform ? "para todos" : "redes sociales" },
-    { value: "Gratis", label: "sin registro" },
+    { value: formats.length, label: t.hero.statFormats },
+    { value: platform ? t.hero.statOneClick : PLATFORMS.length, label: platform ? t.hero.statForAll : t.hero.statNetworks },
+    { value: t.hero.statFree, label: t.hero.statNoSignup },
   ];
 
-  const appLd = {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    name: `${title} ${highlight}`,
-    url: platform ? `${SITE.url}/redimensionar/${platform.slug}/` : `${SITE.url}/`,
-    applicationCategory: "MultimediaApplication",
-    operatingSystem: "Cualquiera (navegador web)",
-    inLanguage: "es",
-    isAccessibleForFree: true,
-    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-  };
+  // Datos estructurados: organización y sitio (con logo), la aplicación y, en las páginas por red, la ruta de navegación.
+  const homeUrl = `${SITE.url}${paths.home(locale)}`;
+  const pageUrl = platform ? `${SITE.url}${paths.platform(locale, platform.slug)}` : homeUrl;
+  const org = { "@type": "Organization", "@id": `${SITE.url}/#organization`, name: t.meta.siteName, url: `${SITE.url}/`, logo: `${SITE.url}/logo.png` };
+  const graph: Record<string, unknown>[] = [
+    org,
+    {
+      "@type": "WebSite",
+      "@id": `${homeUrl}#website`,
+      name: t.meta.siteName,
+      url: homeUrl,
+      inLanguage: locale,
+      publisher: { "@id": org["@id"] },
+    },
+    {
+      "@type": "WebApplication",
+      name: `${title} ${highlight}`,
+      url: pageUrl,
+      description: intro,
+      applicationCategory: "MultimediaApplication",
+      operatingSystem: locale === "es" ? "Cualquiera (navegador web)" : "Any (web browser)",
+      browserRequirements: locale === "es" ? "Requiere un navegador moderno con JavaScript" : "Requires a modern browser with JavaScript",
+      inLanguage: locale,
+      isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      publisher: { "@id": org["@id"] },
+    },
+  ];
+  if (platform) {
+    graph.push({
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: locale === "es" ? "Inicio" : "Home", item: homeUrl },
+        { "@type": "ListItem", position: 2, name: `${title} ${platform.name}`, item: pageUrl },
+      ],
+    });
+  }
+  const appLd = { "@context": "https://schema.org", "@graph": graph };
 
   return (
     <>
@@ -46,7 +77,7 @@ export function ToolPage({ title, highlight, intro, platform }: Props) {
 
         <div className="relative mx-auto grid max-w-6xl gap-12 px-4 pb-28 pt-8 sm:pb-32 sm:pt-14 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:pb-36 lg:pt-14">
           <div>
-            <PrivacyBadge onDark />
+            <PrivacyBadge onDark text={t.privacyBadge} />
             <h1 className="mt-6 text-4xl font-extrabold leading-[1.05] tracking-tight text-balance sm:text-5xl lg:text-6xl">
               {title} <span className="text-brand-light">{highlight}</span>
             </h1>
@@ -62,7 +93,7 @@ export function ToolPage({ title, highlight, intro, platform }: Props) {
             </dl>
           </div>
 
-          <FormatMorph className="hidden lg:block" />
+          <FormatMorph locale={locale} className="hidden lg:block" />
         </div>
       </section>
 
@@ -72,10 +103,10 @@ export function ToolPage({ title, highlight, intro, platform }: Props) {
 
       {/* Separación amplia entre los botones de la herramienta y el anuncio (políticas de AdSense). */}
       <div className="mx-auto mt-20 max-w-6xl px-4">
-        <AdSlot slot={SITE.adSlots.belowTool} height={280} />
+        <AdSlot slot={SITE.adSlots.belowTool} height={280} label={t.ad.label} />
       </div>
 
-      <ToolContent platform={platform} />
+      <ToolContent locale={locale} platform={platform} />
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appLd) }} />
     </>

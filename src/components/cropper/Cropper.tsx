@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useRef, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import {
@@ -17,12 +17,12 @@ export interface CropperBackground {
 }
 
 export interface CropperProps {
-  /** URL de la imagen a mostrar (puede ser una versiÃ³n reducida: el encuadre es proporcional). */
+  /** URL de la imagen a mostrar (puede ser una versión reducida: el encuadre es proporcional). */
   src: string;
-  /** TamaÃ±o de la imagen original (o de trabajo). */
+  /** Tamaño de la imagen original (o de trabajo). */
   imageWidth: number;
   imageHeight: number;
-  /** TamaÃ±o final del recorte; define la proporciÃ³n del marco. */
+  /** Tamaño final del recorte; define la proporción del marco. */
   outputWidth: number;
   outputHeight: number;
   value: CropState;
@@ -30,13 +30,15 @@ export interface CropperProps {
   onChange?: (next: CropState) => void;
   mode?: FitMode;
   background?: CropperBackground;
-  /** GuÃ­a superpuesta: cÃ­rculo (fotos de perfil), tercios o ninguna. */
+  /** Guía superpuesta: círculo (fotos de perfil), tercios o ninguna. */
   guide?: "none" | "circle" | "thirds";
   /** Contenido extra superpuesto (p. ej. silueta para fotos de documento). */
   overlay?: ReactNode;
   alt: string;
-  /** Texto accesible del Ã¡rea interactiva. */
+  /** Texto accesible del área interactiva. */
   label?: string;
+  /** Descripción del rol para lectores de pantalla (por defecto "área de recorte"). */
+  roleDescription?: string;
   className?: string;
   style?: CSSProperties;
 }
@@ -46,8 +48,8 @@ const KEY_STEP = 0.02;
 const ZOOM_STEP = 1.1;
 
 /**
- * Marco de recorte con arrastre (ratÃ³n y tÃ¡ctil), pellizco/rueda para zoom y teclado.
- * La vista previa se dibuja con CSS a partir de la misma geometrÃ­a que usa el render final.
+ * Marco de recorte con arrastre (ratón y táctil), pellizco/rueda para zoom y teclado.
+ * La vista previa se dibuja con CSS a partir de la misma geometría que usa el render final.
  */
 export function Cropper({
   src,
@@ -63,13 +65,14 @@ export function Cropper({
   overlay,
   alt,
   label,
+  roleDescription = "área de recorte",
   className = "",
   style,
 }: CropperProps) {
   const frameRef = useRef<HTMLDivElement>(null);
   const interactive = Boolean(onChange) && mode === "cover";
 
-  // Referencias al Ãºltimo valor para los manejadores de eventos nativos.
+  // Referencias al último valor para los manejadores de eventos nativos.
   const latest = useRef({ value, onChange, iw, ih, ow, oh });
   latest.current = { value, onChange, iw, ih, ow, oh };
   const pointers = useRef(new Map<number, { x: number; y: number }>());
@@ -80,7 +83,7 @@ export function Cropper({
     latest.current.onChange?.(next);
   };
 
-  // Rueda del ratÃ³n: listener no pasivo para poder evitar el desplazamiento de la pÃ¡gina.
+  // Rueda del ratón: listener no pasivo para poder evitar el desplazamiento de la página.
   useEffect(() => {
     const el = frameRef.current;
     if (!el || !interactive) return;
@@ -170,7 +173,7 @@ export function Cropper({
         ? {
             tabIndex: 0,
             role: "group",
-            "aria-roledescription": "Ã¡rea de recorte",
+            "aria-roledescription": roleDescription,
             "aria-label":
               label ?? "Encuadre. Arrastra o usa las flechas para mover; rueda, pellizco o teclas + y - para el zoom; 0 para centrar.",
             onPointerDown,

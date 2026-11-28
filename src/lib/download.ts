@@ -1,3 +1,5 @@
+import type { Locale } from "@/i18n/config";
+
 /** Descarga un Blob con el nombre indicado (funciona también en Safari de iPhone). */
 export function downloadBlob(blob: Blob, filename: string) {
   const url = URL.createObjectURL(blob);
@@ -11,22 +13,11 @@ export function downloadBlob(blob: Blob, filename: string) {
   setTimeout(() => URL.revokeObjectURL(url), 60_000);
 }
 
-/** Convierte "Mi Foto (1).HEIC" en "mi-foto-1". */
-export function baseName(filename: string): string {
-  const base = filename
-    .replace(/\.[^.]+$/, "")
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 40);
-  return base || "imagen";
-}
-
-export function formatBytes(bytes: number): string {
+/** "412 KB" / "1,2 MB" (es) / "1.2 MB" (en). */
+export function formatBytes(bytes: number, locale: Locale): string {
   if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
-  return `${(bytes / 1024 / 1024).toFixed(1).replace(".", ",")} MB`;
+  const mb = (bytes / 1024 / 1024).toFixed(1);
+  return `${locale === "es" ? mb.replace(".", ",") : mb} MB`;
 }
 
 /** ¿El navegador puede codificar WebP? (Safari no puede: devuelve PNG.) */

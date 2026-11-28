@@ -5,6 +5,7 @@ import { PhotoScene } from "@/components/hero/PhotoScene";
 import { PlatformIcon } from "@/components/icons/PlatformIcon";
 import { ArrowIcon } from "@/components/ui";
 import type { Platform, SocialFormat } from "@/config/formats";
+import { useI18n } from "@/i18n/I18nProvider";
 
 interface Props {
   platforms: Platform[];
@@ -37,6 +38,8 @@ function MiniShape({ f, active }: { f: SocialFormat; active: boolean }) {
  * con reglas de píxeles y los demás formatos como contornos para comparar.
  */
 export function SizesExplorer({ platforms, formats }: Props) {
+  const { locale, t: dict } = useI18n();
+  const t = dict.sizes;
   const [platformId, setPlatformId] = useState(platforms[0].id);
   const list = formats.filter((f) => f.platform === platformId);
   const [formatId, setFormatId] = useState(list[0].id);
@@ -50,8 +53,8 @@ export function SizesExplorer({ platforms, formats }: Props) {
 
   useEffect(() => {
     if (!copied) return;
-    const t = setTimeout(() => setCopied(false), 1600);
-    return () => clearTimeout(t);
+    const timer = setTimeout(() => setCopied(false), 1600);
+    return () => clearTimeout(timer);
   }, [copied]);
 
   const choosePlatform = (id: Platform["id"]) => {
@@ -80,7 +83,7 @@ export function SizesExplorer({ platforms, formats }: Props) {
   return (
     <div className="overflow-hidden rounded-3xl border border-line bg-white shadow-[0_30px_80px_-40px_rgb(11_17_32/0.35)] dark:border-line-dark dark:bg-night">
       {!single && (
-        <div role="tablist" aria-label="Red social" className="flex gap-1.5 overflow-x-auto border-b border-line p-2 dark:border-line-dark">
+        <div role="tablist" aria-label={t.network} className="flex gap-1.5 overflow-x-auto border-b border-line p-2 dark:border-line-dark">
           {platforms.map((p, i) => {
             const selected = p.id === platformId;
             const count = formats.filter((f) => f.platform === p.id).length;
@@ -120,7 +123,7 @@ export function SizesExplorer({ platforms, formats }: Props) {
         {/* Lista de formatos */}
         <div className="order-2 p-3 sm:p-4 lg:order-1">
           <p className="mb-2 px-2 text-xs font-bold uppercase tracking-[0.14em] text-steel dark:text-haze">
-            {list.length} formatos de {platform.name}
+            {t.formatsOf(list.length, platform.name)}
           </p>
           <ul className="flex flex-col gap-1.5">
             {list.map((f) => {
@@ -139,7 +142,7 @@ export function SizesExplorer({ platforms, formats }: Props) {
                   >
                     <MiniShape f={f} active={active} />
                     <span className="min-w-0 flex-1">
-                      <span className="block text-sm font-bold leading-tight">{f.name}</span>
+                      <span className="block text-sm font-bold leading-tight">{f.name[locale]}</span>
                       <span className="font-mono text-xs text-steel dark:text-haze">
                         {f.width} × {f.height} px
                       </span>
@@ -165,7 +168,7 @@ export function SizesExplorer({ platforms, formats }: Props) {
             <PlatformIcon id={platform.id} colored className="h-4 w-4 shrink-0" />
             <span className="font-semibold">{platform.name}</span>
             <span className="text-haze">/</span>
-            <span className="truncate text-haze">{current.name}</span>
+            <span className="truncate text-haze">{current.name[locale]}</span>
           </div>
 
           <div aria-hidden className="relative mx-auto aspect-square w-full max-w-[440px]">
@@ -218,20 +221,20 @@ export function SizesExplorer({ platforms, formats }: Props) {
 
           <div className="relative mt-auto flex flex-wrap items-center gap-3 border-t border-white/10 p-4">
             <span className="rounded-md bg-accent px-2 py-0.5 font-mono text-xs font-bold text-ink">{current.ratio}</span>
-            <p className="min-w-0 flex-1 text-sm text-haze">{current.note ?? `${current.name} de ${platform.name}.`}</p>
+            <p className="min-w-0 flex-1 text-sm text-haze">{current.note?.[locale] ?? t.defaultNote(current.name[locale], platform.name)}</p>
             <div className="flex w-full gap-2 sm:w-auto">
               <button
                 type="button"
                 onClick={copy}
                 className="inline-flex min-h-10 flex-1 items-center justify-center rounded-lg px-3 text-sm font-semibold ring-1 ring-white/20 hover:bg-white/10 focus-visible:outline-3 focus-visible:outline-brand-light sm:flex-none"
               >
-                <span aria-live="polite">{copied ? "¡Copiado!" : "Copiar medidas"}</span>
+                <span aria-live="polite">{copied ? t.copied : t.copy}</span>
               </button>
               <a
                 href="#herramienta"
                 className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-lg bg-white px-3 text-sm font-bold text-ink hover:bg-cloud focus-visible:outline-3 focus-visible:outline-brand-light sm:flex-none"
               >
-                Crear imagen <ArrowIcon />
+                {t.create} <ArrowIcon />
               </a>
             </div>
           </div>

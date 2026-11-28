@@ -2,7 +2,8 @@
 
 import { useId, useMemo, useState } from "react";
 import { Eyebrow, LockIcon } from "@/components/ui";
-import { FAQ_CATEGORIES, type FaqCategory, type FaqItem } from "./faq";
+import { useI18n } from "@/i18n/I18nProvider";
+import { FAQ_CATEGORY_IDS, type FaqCategory, type FaqItem } from "./faq";
 
 const normalize = (s: string) =>
   s
@@ -10,14 +11,9 @@ const normalize = (s: string) =>
     .replace(/[̀-ͯ]/g, "")
     .toLowerCase();
 
-const HIGHLIGHTS = [
-  { title: "Gratis y sin registro", text: "Sin cuentas, sin marcas de agua, sin límites." },
-  { title: "Privado", text: "Tus fotos se procesan en tu dispositivo." },
-  { title: "En segundos", text: "Todas las medidas de una sola vez." },
-];
-
 /** Preguntas frecuentes con buscador, filtros por tema y acordeón animado. */
 export function FaqSection({ items }: { items: FaqItem[] }) {
+  const t = useI18n().t.faq;
   const [query, setQuery] = useState("");
   const [cat, setCat] = useState<FaqCategory | "todas">("todas");
   const [open, setOpen] = useState<string | null>(items[0]?.q ?? null);
@@ -34,24 +30,22 @@ export function FaqSection({ items }: { items: FaqItem[] }) {
     }`;
 
   return (
-    <section aria-labelledby="preguntas" className="grid scroll-mt-24 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)]">
+    <section aria-labelledby="preguntas" className="cv-auto grid scroll-mt-24 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)]">
       {/* Columna lateral */}
       <div className="flex flex-col gap-6 lg:sticky lg:top-24 lg:self-start">
         <div>
-          <Eyebrow>Centro de ayuda</Eyebrow>
+          <Eyebrow>{t.eyebrow}</Eyebrow>
           <h2 id="preguntas" className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
-            Preguntas frecuentes
+            {t.title}
           </h2>
-          <p className="mt-3 text-lg leading-relaxed text-graphite dark:text-silver">
-            Todo lo que necesitas saber sobre privacidad, medidas y cómo sacarle provecho.
-          </p>
+          <p className="mt-3 text-lg leading-relaxed text-graphite dark:text-silver">{t.intro}</p>
         </div>
 
         <div className="relative overflow-hidden rounded-3xl bg-ink p-6 text-cloud ring-1 ring-white/10">
           <div aria-hidden className="bg-grid absolute inset-0 opacity-70" />
           <div aria-hidden className="absolute -right-24 -top-24 h-64 w-64 bg-[radial-gradient(closest-side,rgb(59_63_184/0.5),transparent)]" />
           <ul className="relative flex flex-col gap-4">
-            {HIGHLIGHTS.map((h, i) => (
+            {t.highlights.map((h, i) => (
               <li key={h.title} className="flex gap-3">
                 <span aria-hidden className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/10 text-mint">
                   {i === 1 ? <LockIcon /> : <span className="text-sm font-bold">✓</span>}
@@ -67,7 +61,7 @@ export function FaqSection({ items }: { items: FaqItem[] }) {
             href="#herramienta"
             className="relative mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-white text-sm font-bold text-ink hover:bg-cloud focus-visible:outline-3 focus-visible:outline-brand-light"
           >
-            Probar ahora
+            {t.tryNow}
           </a>
         </div>
       </div>
@@ -75,7 +69,7 @@ export function FaqSection({ items }: { items: FaqItem[] }) {
       {/* Buscador, filtros y acordeón */}
       <div className="flex min-w-0 flex-col gap-4">
         <label className="relative block">
-          <span className="sr-only">Buscar en las preguntas frecuentes</span>
+          <span className="sr-only">{t.searchLabel}</span>
           <svg aria-hidden className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-steel dark:text-haze" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
             <circle cx="11" cy="11" r="7" />
             <path d="m20 20-3.5-3.5" />
@@ -90,30 +84,30 @@ export function FaqSection({ items }: { items: FaqItem[] }) {
               const first = q && items.find((it) => (cat === "todas" || it.cat === cat) && normalize(it.q + " " + it.a).includes(q));
               if (first) setOpen(first.q);
             }}
-            placeholder="Busca tu duda: HEIC, calidad, celular…"
+            placeholder={t.searchPlaceholder}
             className="min-h-13 w-full rounded-2xl border border-line bg-white pl-12 pr-4 text-base placeholder:text-steel focus:border-brand focus:outline-3 focus:outline-brand/20 dark:border-line-dark dark:bg-night dark:placeholder:text-haze dark:focus:border-brand-light"
           />
         </label>
 
-        <div role="group" aria-label="Filtrar por tema" className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
+        <div role="group" aria-label={t.filterLabel} className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
           <button type="button" aria-pressed={cat === "todas"} onClick={() => setCat("todas")} className={chip(cat === "todas")}>
-            Todas <span className="font-mono text-xs opacity-70">{items.length}</span>
+            {t.all} <span className="font-mono text-xs opacity-70">{items.length}</span>
           </button>
-          {FAQ_CATEGORIES.map((c) => (
-            <button key={c.id} type="button" aria-pressed={cat === c.id} onClick={() => setCat(c.id)} className={chip(cat === c.id)}>
-              {c.label} <span className="font-mono text-xs opacity-70">{items.filter((i) => i.cat === c.id).length}</span>
+          {FAQ_CATEGORY_IDS.map((id) => (
+            <button key={id} type="button" aria-pressed={cat === id} onClick={() => setCat(id)} className={chip(cat === id)}>
+              {t.categories[id]} <span className="font-mono text-xs opacity-70">{items.filter((i) => i.cat === id).length}</span>
             </button>
           ))}
         </div>
 
         <p aria-live="polite" className="sr-only">
-          {shown.length} {shown.length === 1 ? "resultado" : "resultados"}
+          {t.results(shown.length)}
         </p>
 
         {shown.length === 0 ? (
           <div className="rounded-3xl border-2 border-dashed border-line p-10 text-center dark:border-line-dark">
-            <p className="font-bold">No encontramos esa pregunta</p>
-            <p className="mt-1 text-sm text-steel dark:text-haze">Prueba con otra palabra o mira todas las preguntas.</p>
+            <p className="font-bold">{t.emptyTitle}</p>
+            <p className="mt-1 text-sm text-steel dark:text-haze">{t.emptyText}</p>
             <button
               type="button"
               onClick={() => {
@@ -122,7 +116,7 @@ export function FaqSection({ items }: { items: FaqItem[] }) {
               }}
               className="mt-4 text-sm font-semibold text-brand underline underline-offset-2 dark:text-brand-light"
             >
-              Ver todas
+              {t.showAll}
             </button>
           </div>
         ) : (

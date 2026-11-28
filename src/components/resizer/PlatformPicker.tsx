@@ -2,6 +2,7 @@
 
 import type { Dispatch, SetStateAction } from "react";
 import { FORMATS, PLATFORMS, type PlatformId } from "@/config/formats";
+import { useI18n } from "@/i18n/I18nProvider";
 import { PlatformIcon } from "@/components/icons/PlatformIcon";
 
 interface Props {
@@ -15,6 +16,8 @@ interface Props {
  * principales; los formatos exactos se ajustan en "Personalizar formatos".
  */
 export function PlatformPicker({ selected, onChange, firstPlatform }: Props) {
+  const { locale, t: dict } = useI18n();
+  const t = dict.picker;
   const platforms = firstPlatform
     ? [...PLATFORMS.filter((p) => p.id === firstPlatform), ...PLATFORMS.filter((p) => p.id !== firstPlatform)]
     : PLATFORMS;
@@ -66,7 +69,7 @@ export function PlatformPicker({ selected, onChange, firstPlatform }: Props) {
                   {p.name}
                 </span>
                 <span className="text-xs text-steel dark:text-haze">
-                  {on ? `${count} de ${list.length} formatos` : "Tocar para añadir"}
+                  {on ? t.count(count, list.length) : t.tapToAdd}
                 </span>
                 {on && (
                   <span
@@ -86,7 +89,7 @@ export function PlatformPicker({ selected, onChange, firstPlatform }: Props) {
         <details className="group mt-3">
           <summary className="inline-flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-lg text-sm font-semibold text-brand hover:underline dark:text-brand-light [&::-webkit-details-marker]:hidden">
             <span aria-hidden className="transition-transform group-open:rotate-90">›</span>
-            Personalizar formatos
+            {t.customize}
           </summary>
           <div className="mt-2 grid gap-4 rounded-2xl bg-fog p-4 sm:grid-cols-2 lg:grid-cols-3 dark:bg-night-2">
             {active.map((p) => (
@@ -100,7 +103,7 @@ export function PlatformPicker({ selected, onChange, firstPlatform }: Props) {
                       onChange={(e) => setFormat(f.id, e.target.checked)}
                       className="h-4 w-4 accent-brand dark:accent-brand-light"
                     />
-                    <span className="flex-1">{f.name}</span>
+                    <span className="flex-1">{f.name[locale]}</span>
                     <span className="font-mono text-xs text-steel dark:text-haze">
                       {f.width}×{f.height}
                     </span>

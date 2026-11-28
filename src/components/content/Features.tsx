@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { PhotoScene } from "@/components/hero/PhotoScene";
 import { Eyebrow, LockIcon } from "@/components/ui";
 import { FORMATS } from "@/config/formats";
+import { getDict, type Locale } from "@/i18n";
 
 /**
  * Ventajas en formato "bento". Cada tarjeta tiene una ilustración que reacciona al pasar el
@@ -25,11 +26,12 @@ function Tile({ title, text, visual, className = "" }: { title: string; text: Re
 
 const hover = "hover:[--on:1]";
 
-export function Features() {
+export function Features({ locale }: { locale: Locale }) {
+  const t = getDict(locale).features;
   return (
-    <section aria-labelledby="ventajas">
+    <section aria-labelledby="ventajas" className="cv-auto">
       <h2 id="ventajas" className="sr-only">
-        Ventajas
+        {t.heading}
       </h2>
       <ul className="grid gap-4 md:grid-cols-3">
         {/* Privacidad: la foto se queda dentro del dispositivo; la conexión a la nube está cortada. */}
@@ -39,14 +41,11 @@ export function Features() {
           <div aria-hidden className="bg-grid absolute inset-0 opacity-70" />
           <div aria-hidden className="absolute -right-32 -top-32 h-96 w-96 bg-[radial-gradient(closest-side,rgb(59_63_184/0.45),transparent)]" />
           <div className="relative max-w-md">
-            <Eyebrow onDark>Privado por diseño</Eyebrow>
-            <h3 className="mt-3 text-3xl font-extrabold tracking-tight">Tus imágenes no salen de tu dispositivo</h3>
-            <p className="mt-3 leading-relaxed text-haze">
-              El recorte y el cambio de tamaño ocurren dentro de tu navegador. No hay servidor que reciba tus fotos, así que nadie
-              más puede verlas ni guardarlas.
-            </p>
+            <Eyebrow onDark>{t.privacyEyebrow}</Eyebrow>
+            <h3 className="mt-3 text-3xl font-extrabold tracking-tight">{t.privacyTitle}</h3>
+            <p className="mt-3 leading-relaxed text-haze">{t.privacyText}</p>
             <p className="mt-5 inline-flex items-center gap-2 rounded-lg bg-pine-shade px-3 py-1.5 font-mono text-sm text-mint ring-1 ring-pine-shade-ring">
-              <LockIcon /> 0 bytes enviados
+              <LockIcon /> {t.privacyChip}
             </p>
           </div>
 
@@ -77,8 +76,8 @@ export function Features() {
 
         {/* Velocidad: barras de progreso que se llenan */}
         <Tile
-          title="Rápido de verdad"
-          text={`Una foto de 12 MP se convierte en los ${FORMATS.length} formatos en un par de segundos, sin congelar la página.`}
+          title={t.speedTitle}
+          text={t.speedText(FORMATS.length)}
           visual={
             <div className="w-44">
               <p className="mb-3 text-center font-mono text-2xl font-bold text-ink dark:text-cloud">
@@ -99,8 +98,8 @@ export function Features() {
 
         {/* HEIC → JPG */}
         <Tile
-          title="Fotos de iPhone"
-          text="Abre fotos HEIC directamente y las convierte en tu navegador."
+          title={t.heicTitle}
+          text={t.heicText}
           visual={
             <div className="relative flex items-center gap-3">
               <div className="relative h-20 w-16 overflow-hidden rounded-lg shadow-lg ring-1 ring-ink/10">
@@ -120,8 +119,8 @@ export function Features() {
 
         {/* Encuadre: la foto se mueve dentro del marco */}
         <Tile
-          title="Encuadre a tu gusto"
-          text="Arrastra, pellizca o usa el teclado para elegir exactamente qué parte se ve en cada formato."
+          title={t.cropTitle}
+          text={t.cropText}
           visual={
             <div className="relative">
               <div className="relative h-24 w-24 overflow-hidden rounded-lg ring-1 ring-ink/10 dark:ring-white/15">
@@ -139,11 +138,10 @@ export function Features() {
 
         {/* ZIP: los archivos entran en la carpeta */}
         <Tile
-          title="Todo en un ZIP"
+          title={t.zipTitle}
           text={
             <>
-              Todas las versiones de una vez, con nombres claros como{" "}
-              <span className="font-mono text-sm">foto-instagram-vertical-1080x1350.jpg</span>.
+              {t.zipText} <span className="break-all font-mono text-sm">{t.zipExample}</span>.
             </>
           }
           visual={

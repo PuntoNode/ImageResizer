@@ -1,3 +1,5 @@
+import { FORMATS } from "@/config/formats";
+import { getDict, type Locale } from "@/i18n";
 import { PhotoScene } from "./PhotoScene";
 
 /**
@@ -5,10 +7,10 @@ import { PhotoScene } from "./PhotoScene";
  * de las redes sociales. Solo CSS (sin JavaScript ni imágenes), decorativa.
  */
 const STATES = [
-  { ratio: "1:1", name: "Publicación cuadrada", size: "1080 × 1080" },
-  { ratio: "4:5", name: "Instagram vertical", size: "1080 × 1350" },
-  { ratio: "9:16", name: "Historias y Reels", size: "1080 × 1920" },
-  { ratio: "16:9", name: "Miniatura de YouTube", size: "1280 × 720" },
+  { ratio: "1:1", size: "1080 × 1080" },
+  { ratio: "4:5", size: "1080 × 1350" },
+  { ratio: "9:16", size: "1080 × 1920" },
+  { ratio: "16:9", size: "1280 × 720" },
 ];
 
 /** Marcos de referencia (mismas medidas que la animación, en % del escenario). */
@@ -21,7 +23,8 @@ const GUIDES = [
 
 const Scene = () => <PhotoScene id="hero" />;
 
-export function FormatMorph({ className = "" }: { className?: string }) {
+export function FormatMorph({ locale, className = "" }: { locale: Locale; className?: string }) {
+  const t = getDict(locale).morph;
   return (
     <div aria-hidden className={`select-none ${className}`}>
       <div className="overflow-hidden rounded-2xl border border-white/10 bg-night/80 shadow-2xl shadow-black/40">
@@ -30,8 +33,8 @@ export function FormatMorph({ className = "" }: { className?: string }) {
           <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
           <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
           <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-          <span className="ml-3 font-mono text-xs text-haze">tu-foto.jpg</span>
-          <span className="ml-auto rounded-md bg-white/5 px-2 py-0.5 font-mono text-[11px] text-haze">25 formatos</span>
+          <span className="ml-3 font-mono text-xs text-haze">{t.file}</span>
+          <span className="ml-auto rounded-md bg-white/5 px-2 py-0.5 font-mono text-[11px] text-haze">{t.formats(FORMATS.length)}</span>
         </div>
 
         {/* Escenario */}
@@ -60,7 +63,7 @@ export function FormatMorph({ className = "" }: { className?: string }) {
               style={{ animationDelay: `${i * 3}s` }}
             >
               <span className="rounded-md bg-accent px-2 py-0.5 font-mono text-xs font-bold text-ink">{s.ratio}</span>
-              <span className="text-sm font-semibold text-cloud">{s.name}</span>
+              <span className="text-sm font-semibold text-cloud">{t.states[i]}</span>
               <span className="ml-auto font-mono text-xs text-haze">{s.size} px</span>
             </div>
           ))}

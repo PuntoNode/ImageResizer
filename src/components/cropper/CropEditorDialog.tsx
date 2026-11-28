@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { DEFAULT_CROP, MAX_ZOOM, MIN_ZOOM, zoomCrop, type CropState, type FitMode } from "@/lib/crop";
+import { useI18n } from "@/i18n/I18nProvider";
 import { Cropper, type CropperBackground } from "./Cropper";
 
 export interface CropEditorDialogProps {
@@ -28,6 +29,7 @@ export interface CropEditorDialogProps {
 /** Ventana modal para ajustar el encuadre de un formato. Usa <dialog> nativo (Esc y foco atrapado). */
 export function CropEditorDialog(props: CropEditorDialogProps) {
   const { open, title, subtitle, src, imageWidth: iw, imageHeight: ih, outputWidth: ow, outputHeight: oh } = props;
+  const t = useI18n().t.editor;
   const ref = useRef<HTMLDialogElement>(null);
   const [crop, setCrop] = useState(props.value);
   const [mode, setMode] = useState<FitMode>(props.mode);
@@ -67,7 +69,7 @@ export function CropEditorDialog(props: CropEditorDialogProps) {
           </div>
 
           {props.allowModeChange !== false && (
-            <div role="radiogroup" aria-label="Modo" className="grid grid-cols-2 gap-1 rounded-xl bg-fog p-1 dark:bg-night-2">
+            <div role="radiogroup" aria-label={t.mode} className="grid grid-cols-2 gap-1 rounded-xl bg-fog p-1 dark:bg-night-2">
               {(["cover", "contain"] as const).map((m) => (
                 <button
                   key={m}
@@ -79,7 +81,7 @@ export function CropEditorDialog(props: CropEditorDialogProps) {
                     mode === m ? "bg-white shadow dark:bg-ink" : "text-graphite dark:text-silver"
                   }`}
                 >
-                  {m === "cover" ? "Recortar" : "Ajustar sin recortar"}
+                  {m === "cover" ? t.cover : t.contain}
                 </button>
               ))}
             </div>
@@ -97,7 +99,9 @@ export function CropEditorDialog(props: CropEditorDialogProps) {
               mode={mode}
               background={props.background}
               guide={props.guide}
-              alt={`Vista previa: ${title}`}
+              alt={t.preview(title)}
+              label={t.cropLabel}
+              roleDescription={t.cropArea}
               className="rounded-lg"
               style={{ width: `min(100%, calc(55dvh * ${ratio}))` }}
             />
@@ -106,14 +110,14 @@ export function CropEditorDialog(props: CropEditorDialogProps) {
           {mode === "cover" ? (
             <>
               <p className="text-center text-sm text-steel dark:text-haze">
-                Arrastra la imagen para moverla. Pellizca o usa el control para acercar.
+                {t.dragHint}
               </p>
               <div className="flex items-center gap-2">
-                <button type="button" className={btn} onClick={() => zoomBy(1 / 1.2)} aria-label="Alejar" disabled={crop.zoom <= MIN_ZOOM}>
+                <button type="button" className={btn} onClick={() => zoomBy(1 / 1.2)} aria-label={t.zoomOut} disabled={crop.zoom <= MIN_ZOOM}>
                   <span aria-hidden className="text-xl leading-none">−</span>
                 </button>
                 <label className="flex-1">
-                  <span className="sr-only">Zoom</span>
+                  <span className="sr-only">{t.zoom}</span>
                   <input
                     type="range"
                     min={MIN_ZOOM}
@@ -125,17 +129,17 @@ export function CropEditorDialog(props: CropEditorDialogProps) {
                     aria-valuetext={`${Math.round(crop.zoom * 100)} %`}
                   />
                 </label>
-                <button type="button" className={btn} onClick={() => zoomBy(1.2)} aria-label="Acercar" disabled={crop.zoom >= MAX_ZOOM}>
+                <button type="button" className={btn} onClick={() => zoomBy(1.2)} aria-label={t.zoomIn} disabled={crop.zoom >= MAX_ZOOM}>
                   <span aria-hidden className="text-xl leading-none">+</span>
                 </button>
                 <button type="button" className={btn} onClick={() => setCrop(DEFAULT_CROP)}>
-                  Centrar
+                  {t.center}
                 </button>
               </div>
             </>
           ) : (
             <p className="text-center text-sm text-steel dark:text-haze">
-              Se muestra la imagen completa. El fondo se elige en «Opciones de salida».
+              {t.containHint}
             </p>
           )}
 
@@ -143,14 +147,14 @@ export function CropEditorDialog(props: CropEditorDialogProps) {
 
           <div className="flex justify-end gap-2">
             <button type="button" className={btn} onClick={props.onClose}>
-              Cancelar
+              {t.cancel}
             </button>
             <button
               type="button"
               className="min-h-11 rounded-lg bg-brand px-5 text-sm font-semibold text-white hover:bg-brand-deep"
               onClick={() => props.onSave(crop, mode)}
             >
-              Listo
+              {t.done}
             </button>
           </div>
         </div>

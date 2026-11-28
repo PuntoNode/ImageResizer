@@ -20,12 +20,12 @@ export function LogoMark({ className = "h-8 w-8", inverted = false }: { classNam
  * Símbolo + nombre. La primera palabra va en negrita y el resto en peso medio, en índigo.
  * `inverted` = siempre sobre fondo oscuro (encabezado y pie).
  */
-export function Logo({ name, inverted = false }: { name: string; inverted?: boolean }) {
+export function Logo({ name, inverted = false, textClassName = "" }: { name: string; inverted?: boolean; textClassName?: string }) {
   const [first, ...rest] = name.split(" ");
   return (
     <span className="flex items-center gap-2.5 whitespace-nowrap text-base leading-none tracking-tight sm:text-lg">
       <LogoMark className="h-7 w-7 shrink-0" inverted={inverted} />
-      <span>
+      <span className={textClassName}>
         <span className={`font-extrabold ${inverted ? "text-cloud" : "text-ink dark:text-cloud"}`}>{first}</span>{" "}
         <span className={`font-medium ${inverted ? "text-brand-light" : "text-brand dark:text-brand-light"}`}>{rest.join(" ")}</span>
       </span>
