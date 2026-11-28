@@ -1,11 +1,12 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { Logo } from "@/components/Logo";
 import { LockIcon } from "@/components/ui";
 import { LOCALE_STORAGE_KEY, parsePath, pathFor, paths, type Locale } from "@/i18n";
 import { useI18n } from "@/i18n/I18nProvider";
+import { THEME_STORAGE_KEY, type Theme } from "@/lib/theme";
 
 /** Enlace a la misma página en el otro idioma; recuerda la elección para próximas visitas. */
 function LanguageSwitch({ className = "" }: { className?: string }) {
@@ -34,6 +35,47 @@ function LanguageSwitch({ className = "" }: { className?: string }) {
       <span className="sr-only">{other === "en" ? "English version: " : "Versión en español: "}</span>
       {other.toUpperCase()}
     </a>
+  );
+}
+
+/** Tema actual: lo lee de <html data-theme> y se actualiza si cambia (botón o preferencia del sistema). */
+function subscribeTheme(onChange: () => void) {
+  const mo = new MutationObserver(onChange);
+  mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  return () => mo.disconnect();
+}
+const getTheme = (): Theme => (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+
+/** Botón de modo claro/oscuro; la elección se recuerda para próximas visitas. */
+function ThemeToggle() {
+  const { t } = useI18n();
+  const theme = useSyncExternalStore(subscribeTheme, getTheme, () => "light" as Theme);
+  const toggle = () => {
+    const next: Theme = theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, next);
+    } catch {
+      /* almacenamiento bloqueado: el cambio funciona igual, solo no se recuerda */
+    }
+  };
+  return (
+    <button
+      type="button"
+      aria-label={t.nav.darkMode}
+      aria-pressed={theme === "dark"}
+      onClick={toggle}
+      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-cloud ring-1 ring-white/15 hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-brand-light"
+    >
+      {/* Luna en modo claro, sol en modo oscuro (por CSS, para que se vea bien antes de cargar React). */}
+      <svg className="h-[18px] w-[18px] dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
+      </svg>
+      <svg className="hidden h-[18px] w-[18px] dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+      </svg>
+    </button>
   );
 }
 
@@ -79,6 +121,7 @@ export function SiteHeader() {
           <span className="hidden items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold text-mint ring-1 ring-pine-shade-ring xl:inline-flex">
             <LockIcon className="h-3.5 w-3.5" /> {t.nav.privacyPill}
           </span>
+          <ThemeToggle />
           <LanguageSwitch />
           <a
             href="#herramienta"

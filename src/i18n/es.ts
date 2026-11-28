@@ -1,7 +1,7 @@
 /** Textos de la interfaz en español. La estructura de este objeto define el tipo `Dict`. */
 export const es = {
   meta: {
-    siteName: "Redimensionar Imágenes",
+    siteName: "Redimensionador",
     ogLocale: "es_419",
   },
   nav: {
@@ -18,13 +18,14 @@ export const es = {
     uploadShort: "Subir",
     privacyPill: "100 % en tu navegador",
     language: "Idioma",
+    darkMode: "Modo oscuro",
   },
   privacyBadge: "Tus imágenes no salen de tu dispositivo",
   hero: {
-    title: "Redimensionar imágenes para",
+    title: "Redimensionador de imágenes para",
     homeHighlight: "redes sociales",
     homeIntro:
-      "Sube una foto y obtén al instante todas las versiones para Instagram, YouTube, TikTok, Facebook, X, LinkedIn y WhatsApp. Gratis y sin registro.",
+      "Sube una foto y redimensiónala al instante a todas las medidas de Instagram, YouTube, TikTok, Facebook, X, LinkedIn y WhatsApp. Gratis y sin registro.",
     statFormats: "formatos listos",
     statNetworks: "redes sociales",
     statOneClick: "1 clic",

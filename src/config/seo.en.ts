@@ -109,7 +109,7 @@ export const PLATFORM_SEO_EN: Record<PlatformId, PlatformSeo> = {
 };
 
 export const HOME_SEO_EN = {
-  title: "Free Social Media Image Resizer: Every Size in One Click",
+  title: "Redimensionador: Free Social Media Image Resizer Online",
   description:
-    "Resize and crop your photos for Instagram, YouTube, TikTok, Facebook, X, LinkedIn and WhatsApp in one click. Free, no sign-up, nothing gets uploaded.",
+    "Free online image resizer: resize and crop your photos for Instagram, TikTok, YouTube, Facebook, X, LinkedIn and WhatsApp in one click. No sign-up, no uploads.",
 };

@@ -165,9 +165,9 @@ const PLATFORM_SEO_ES: Record<PlatformId, PlatformSeo> = {
 };
 
 const HOME_SEO_ES = {
-  title: "Redimensionar imágenes para redes sociales gratis y online",
+  title: "Redimensionador de imágenes gratis para redes sociales",
   description:
-    "Redimensiona y recorta tus fotos para Instagram, YouTube, TikTok, Facebook, X, LinkedIn y WhatsApp en un clic. Gratis, sin registro y sin subir tus imágenes.",
+    "Redimensionador de imágenes gratis: ajusta tus fotos a las medidas de Instagram, TikTok, YouTube, Facebook, X, LinkedIn y WhatsApp en un clic y sin registro.",
 };
 
 export const PLATFORM_SEO: Record<Locale, Record<PlatformId, PlatformSeo>> = { es: PLATFORM_SEO_ES, en: PLATFORM_SEO_EN };

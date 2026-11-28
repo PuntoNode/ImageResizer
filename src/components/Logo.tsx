@@ -17,7 +17,7 @@ export function LogoMark({ className = "h-8 w-8", inverted = false }: { classNam
 }
 
 /**
- * Símbolo + nombre. La primera palabra va en negrita y el resto en peso medio, en índigo.
+ * Símbolo + nombre. La primera palabra va en negrita y el resto (si lo hay) en peso medio, en índigo.
  * `inverted` = siempre sobre fondo oscuro (encabezado y pie).
  */
 export function Logo({ name, inverted = false, textClassName = "" }: { name: string; inverted?: boolean; textClassName?: string }) {
@@ -26,8 +26,13 @@ export function Logo({ name, inverted = false, textClassName = "" }: { name: str
     <span className="flex items-center gap-2.5 whitespace-nowrap text-base leading-none tracking-tight sm:text-lg">
       <LogoMark className="h-7 w-7 shrink-0" inverted={inverted} />
       <span className={textClassName}>
-        <span className={`font-extrabold ${inverted ? "text-cloud" : "text-ink dark:text-cloud"}`}>{first}</span>{" "}
-        <span className={`font-medium ${inverted ? "text-brand-light" : "text-brand dark:text-brand-light"}`}>{rest.join(" ")}</span>
+        <span className={`font-extrabold ${inverted ? "text-cloud" : "text-ink dark:text-cloud"}`}>{first}</span>
+        {rest.length > 0 && (
+          <>
+            {" "}
+            <span className={`font-medium ${inverted ? "text-brand-light" : "text-brand dark:text-brand-light"}`}>{rest.join(" ")}</span>
+          </>
+        )}
       </span>
     </span>
   );

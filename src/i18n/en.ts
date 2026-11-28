@@ -3,7 +3,7 @@ import type { Dict } from "./es";
 /** Interface text in English. Must have exactly the same keys as `es`. */
 export const en: Dict = {
   meta: {
-    siteName: "Social Image Resizer",
+    siteName: "Redimensionador",
     ogLocale: "en_US",
   },
   nav: {
@@ -20,13 +20,14 @@ export const en: Dict = {
     uploadShort: "Upload",
     privacyPill: "100% in your browser",
     language: "Language",
+    darkMode: "Dark mode",
   },
   privacyBadge: "Your images never leave your device",
   hero: {
-    title: "Resize images for",
+    title: "Image resizer for",
     homeHighlight: "social media",
     homeIntro:
-      "Upload a photo and instantly get every version for Instagram, YouTube, TikTok, Facebook, X, LinkedIn and WhatsApp. Free, no sign-up.",
+      "Upload a photo and instantly resize it to every size for Instagram, YouTube, TikTok, Facebook, X, LinkedIn and WhatsApp. Free, no sign-up.",
     statFormats: "ready-made sizes",
     statNetworks: "social networks",
     statOneClick: "1 click",

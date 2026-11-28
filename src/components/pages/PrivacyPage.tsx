@@ -9,9 +9,9 @@ const COPY = {
     imagesH: "Tus imágenes",
     images: (name: string) =>
       `${name} procesa las imágenes por completo dentro de tu navegador. Las fotos que eliges, arrastras o pegas no se envían a ningún servidor, no las vemos y no las guardamos. Al cerrar o recargar la página desaparecen.`,
-    languageH: "Preferencia de idioma",
+    languageH: "Preferencias de idioma y tema",
     language:
-      "Recordamos el idioma que prefieres (español o inglés) guardándolo en el almacenamiento local de tu navegador. Ese dato se queda en tu dispositivo y no se envía a ningún servidor; puedes borrarlo limpiando los datos del sitio.",
+      "Recordamos el idioma que prefieres (español o inglés) y el modo claro u oscuro, guardándolos en el almacenamiento local de tu navegador. Esos datos se quedan en tu dispositivo y no se envían a ningún servidor; puedes borrarlos limpiando los datos del sitio.",
     adsH: "Publicidad y cookies",
     ads1: "Este sitio muestra anuncios de Google AdSense. Google y sus socios pueden usar cookies para mostrar anuncios según tus visitas a este y otros sitios web. Puedes desactivar la publicidad personalizada en la",
     adsLink1: "configuración de anuncios de Google",
@@ -28,9 +28,9 @@ const COPY = {
     imagesH: "Your images",
     images: (name: string) =>
       `${name} processes images entirely inside your browser. The photos you choose, drag or paste are never sent to any server; we don't see them and we don't keep them. They disappear when you close or reload the page.`,
-    languageH: "Language preference",
+    languageH: "Language and theme preferences",
     language:
-      "We remember your preferred language (Spanish or English) by saving it in your browser's local storage. That value stays on your device and is never sent to any server; you can delete it by clearing the site's data.",
+      "We remember your preferred language (Spanish or English) and light or dark mode by saving them in your browser's local storage. These values stay on your device and are never sent to any server; you can delete them by clearing the site's data.",
     adsH: "Advertising and cookies",
     ads1: "This site shows Google AdSense ads. Google and its partners may use cookies to show ads based on your visits to this and other websites. You can turn off personalized advertising in",
     adsLink1: "Google's ad settings",

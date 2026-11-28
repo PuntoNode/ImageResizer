@@ -16,6 +16,17 @@ type Base = { key: string; cat: FaqCategory; es: [string, string]; en: [string, 
 /** Preguntas generales: [pregunta, respuesta] por idioma. */
 const GENERAL: Base[] = [
   {
+    key: "what", cat: "uso",
+    es: [
+      "¿Qué es Redimensionador?",
+      "Redimensionador es un redimensionador de imágenes gratis y online: subes una foto y la convierte en todas las medidas de las redes sociales, con recorte, zoom y descarga individual o en ZIP. Funciona en tu navegador, sin instalar nada.",
+    ],
+    en: [
+      "What is Redimensionador?",
+      "Redimensionador is a free online image resizer: upload a photo and it turns it into every social media size, with cropping, zoom and single or ZIP downloads. It runs in your browser, with nothing to install.",
+    ],
+  },
+  {
     key: "server", cat: "privacidad",
     es: ["¿Mis fotos se suben a algún servidor?", "No. Todo el recorte y el cambio de tamaño ocurren dentro de tu navegador. Tus imágenes nunca salen de tu dispositivo."],
     en: ["Are my photos uploaded to a server?", "No. All cropping and resizing happens inside your browser. Your images never leave your device."],
@@ -106,7 +117,8 @@ const GENERAL: Base[] = [
 /** Preguntas frecuentes de una página (texto plano: se usan en la página y en los datos estructurados). */
 export function buildFaq(locale: Locale, platform?: Platform): FaqItem[] {
   const item = (b: Base): FaqItem => ({ q: b[locale][0], a: b[locale][1], cat: b.cat });
-  const general = GENERAL.filter((b) => !(platform && b.key === "instagram")).map(item);
+  // "Qué es" e Instagram solo en la página principal; las páginas por red tienen sus propias preguntas.
+  const general = GENERAL.filter((b) => !(platform && (b.key === "instagram" || b.key === "what"))).map(item);
   if (!platform) return general;
 
   // En las páginas por red, sus preguntas propias van primero (son las más buscadas).

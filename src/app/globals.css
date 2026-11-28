@@ -1,6 +1,12 @@
 @import "tailwindcss";
 
 /*
+ * Modo oscuro: lo decide el atributo data-theme de <html> (lo pone un script antes de pintar, según la
+ * elección guardada o la preferencia del sistema). Así funciona el botón de tema y `dark:` en todo el sitio.
+ */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
  * Paleta de marca (ver brand/marca.html). Todos los pares de texto cumplen WCAG AA.
  * Uso: bg-brand, text-ink, dark:bg-night, border-line, etc.
  */
@@ -43,7 +49,11 @@
 }
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 html {
@@ -212,7 +222,7 @@ body {
 .platform-card:focus-visible .pc-glow {
   opacity: 1;
 }
-@media (prefers-color-scheme: dark) {
+:root[data-theme="dark"] {
   .platform-card[data-mono] .pc-tile {
     background: var(--color-night-2);
     color: var(--color-cloud);
@@ -231,10 +241,8 @@ body {
   outline-color: var(--color-brand);
 }
 
-@media (prefers-color-scheme: dark) {
-  :focus-visible {
-    outline-color: var(--color-brand-light);
-  }
+:root[data-theme="dark"] :focus-visible {
+  outline-color: var(--color-brand-light);
 }
 
 @media (prefers-reduced-motion: reduce) {

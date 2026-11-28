@@ -1,4 +1,4 @@
-# Redimensionar imágenes para redes sociales
+# Redimensionador: redimensionar imágenes para redes sociales
 
 Herramienta web gratuita (en español) que recorta y escala una foto a todos los formatos de
 Instagram, YouTube, TikTok, Facebook, X, LinkedIn y WhatsApp. **Todo ocurre en el navegador**: las

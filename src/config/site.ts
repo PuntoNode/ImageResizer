@@ -4,7 +4,7 @@
  */
 export const SITE = {
   /** Dominio público, sin barra final. Usado en canonical, hreflang, Open Graph y sitemap. */
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://example.com").replace(/\/$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://redimensionador.com").replace(/\/$/, ""),
   /** ID de editor de AdSense, ej. "ca-pub-1234567890123456". Vacío = sin anuncios (solo espacios reservados). */
   adsenseClient: process.env.NEXT_PUBLIC_ADSENSE_CLIENT || "",
   /** IDs de bloque de anuncio (data-ad-slot). */

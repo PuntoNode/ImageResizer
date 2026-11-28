@@ -1,9 +1,10 @@
 import type { Viewport } from "next";
 import { Manrope } from "next/font/google";
 import Script from "next/script";
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import { SITE } from "@/config/site";
 import { getDict, LOCALE_STORAGE_KEY, type Locale } from "@/i18n";
+import { THEME_STORAGE_KEY } from "@/lib/theme";
 import { I18nProvider } from "@/i18n/I18nProvider";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
@@ -22,10 +23,12 @@ export const siteViewport: Viewport = {
  * Detección de idioma (gratis, sin servidor): en la primera visita se usa el idioma preferido del
  * navegador (navigator.languages) y se recuerda en localStorage; si la persona elige otro con el
  * selector, se respeta esa elección. Lleva a la versión equivalente usando el <link hreflang> de la
- * página. No se aplica a buscadores ni herramientas de medición, para que indexen ambos idiomas.
+ * página. No se aplica a buscadores ni herramientas de medición, para que indexen ambos idiomas:
+ * navigator.webdriver marca los navegadores automatizados (Lighthouse, PageSpeed Insights) y
+ * "moto g power" es el celular que emula Lighthouse (los celulares reales ya no envían el modelo).
  */
 const DETECT_LANGUAGE = `(function(){try{
-if(/bot|crawl|spider|slurp|lighthouse|headless|preview|facebookexternalhit|whatsapp/i.test(navigator.userAgent))return;
+if(navigator.webdriver||/bot|crawl|spider|slurp|lighthouse|headless|preview|facebookexternalhit|whatsapp|moto g power/i.test(navigator.userAgent))return;
 var k=${JSON.stringify(LOCALE_STORAGE_KEY)},cur=document.documentElement.lang,want=null;
 try{want=localStorage.getItem(k)}catch(e){}
 if(want!=="es"&&want!=="en"){want=null;var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];
@@ -36,12 +39,23 @@ var alt=document.querySelector('link[rel="alternate"][hreflang="'+want+'"]');
 if(alt)location.replace(alt.getAttribute("href").replace(/^https?:\\/\\/[^/]+/,"")+location.hash);
 }catch(e){}})();`;
 
+/**
+ * Tema claro u oscuro, antes de pintar (sin parpadeo): usa la elección guardada con el botón de tema o,
+ * si no hay, la preferencia del sistema, y la sigue si cambia mientras la página está abierta.
+ */
+const APPLY_THEME = `(function(){var d=document.documentElement,q=matchMedia("(prefers-color-scheme: dark)");
+function a(){var t=null;try{t=localStorage.getItem(${JSON.stringify(THEME_STORAGE_KEY)})}catch(e){}
+d.dataset.theme=t==="light"||t==="dark"?t:q.matches?"dark":"light"}
+a();q.addEventListener("change",a)})();`;
+
 /** Estructura común de cada idioma: <html lang>, encabezado, contenido y pie. */
 export function SiteShell({ locale, children }: { locale: Locale; children: ReactNode }) {
   const t = getDict(locale);
   return (
-    <html lang={locale} className={manrope.variable}>
+    // suppressHydrationWarning: APPLY_THEME agrega data-theme a <html> antes de que cargue React.
+    <html lang={locale} className={manrope.variable} suppressHydrationWarning>
       <body className="flex min-h-dvh flex-col">
+        <script dangerouslySetInnerHTML={{ __html: APPLY_THEME }} />
         {/* Va al inicio del body para que los <link hreflang> del <head> ya existan. */}
         <script dangerouslySetInnerHTML={{ __html: DETECT_LANGUAGE }} />
         <a
@@ -56,7 +70,9 @@ export function SiteShell({ locale, children }: { locale: Locale; children: Reac
             {children}
           </main>
         </I18nProvider>
-        <SiteFooter locale={locale} />
+        <Suspense>
+          <SiteFooter locale={locale} />
+        </Suspense>
 
         {SITE.adsenseClient && (
           <Script

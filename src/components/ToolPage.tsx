@@ -39,6 +39,8 @@ export function ToolPage({ locale, platform }: Props) {
       "@type": "WebSite",
       "@id": `${homeUrl}#website`,
       name: t.meta.siteName,
+      // Nombres con los que la gente puede buscarnos (Google los usa para el nombre del sitio en los resultados).
+      alternateName: locale === "es" ? ["Redimensionador de imágenes", "redimensionador.com"] : ["Redimensionador image resizer", "redimensionador.com"],
       url: homeUrl,
       inLanguage: locale,
       publisher: { "@id": org["@id"] },
@@ -78,7 +80,7 @@ export function ToolPage({ locale, platform }: Props) {
         <div className="relative mx-auto grid max-w-6xl gap-12 px-4 pb-28 pt-8 sm:pb-32 sm:pt-14 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:pb-36 lg:pt-14">
           <div>
             <PrivacyBadge onDark text={t.privacyBadge} />
-            <h1 className="mt-6 text-4xl font-extrabold leading-[1.05] tracking-tight text-balance sm:text-5xl lg:text-6xl">
+            <h1 className="mt-6 text-[2rem] font-extrabold min-[360px]:text-4xl leading-[1.05] tracking-tight text-balance sm:text-5xl lg:text-6xl">
               {title} <span className="text-brand-light">{highlight}</span>
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-haze sm:text-lg">{intro}</p>
